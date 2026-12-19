@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080817">
+
+    <title>A Portrait That Comes Alive | Ume</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: #080817;
+            color: #f5edff;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .portrait-world {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 50% 45%, rgba(112, 65, 170, 0.18), transparent 50%),
+                linear-gradient(135deg, #080817, #130d27, #080817);
+        }
+
+        .stars {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #e8d7ff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #c69aff;
+            animation: twinkle 4s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.15;
+                transform: scale(0.7);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.5);
+            }
+        }
+
+        .header {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 7%;
+        }
+
+        .back-link {
+            color: #d6c2f0;
+            text-decoration: none;
+            font-size: 10px;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: white;
+            text-shadow: 0 0 12px #c18aff;
+        }
+
+        .brand {
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #a995c5;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .eyebrow {
+            color: #c39bea;
+            font-size: 10px;
+            letter-spacing: 5px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(42px, 7vw, 78px);
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        h1 span {
+            display: block;
+            color: #d2aaff;
+            font-style: italic;
+        }
+
+        .description {
+            max-width: 550px;
+            color: #b8abc9;
+            font-size: 13px;
+            line-height: 2;
+            margin-bottom: 45px;
+        }
+
+        .portrait-frame {
+            width: min(280px, 75vw);
+            aspect-ratio: 3 / 4;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(205, 164, 255, 0.4);
+            border-radius: 150px 150px 20px 20px;
+            background:
+                radial-gradient(ellipse at 50% 40%, rgba(178, 123, 235, 0.24), transparent 60%),
+                linear-gradient(160deg, rgba(70, 42, 105, 0.5), rgba(13, 10, 30, 0.9));
+            box-shadow:
+                0 0 35px rgba(157, 93, 220, 0.18),
+                inset 0 0 35px rgba(171, 111, 237, 0.12);
+            animation: frameGlow 5s ease-in-out infinite;
+        }
+
+        @keyframes frameGlow {
+            0%, 100% {
+                box-shadow:
+                    0 0 25px rgba(157, 93, 220, 0.15),
+                    inset 0 0 25px rgba(171, 111, 237, 0.1);
+            }
+
+            50% {
+                box-shadow:
+                    0 0 55px rgba(157, 93, 220, 0.35),
+                    inset 0 0 40px rgba(171, 111, 237, 0.2);
+            }
+        }
+
+        .frame-symbol {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 75px;
+            color: rgba(218, 190, 255, 0.8);
+            text-shadow: 0 0 35px #b477ff;
+        }
+
+        .frame-caption {
+            position: absolute;
+            bottom: 25px;
+            left: 0;
+            right: 0;
+            color: #c5acdF;
+            font-size: 9px;
+            letter-spacing: 3px;
+        }
+
+        .enter-button {
+            margin-top: 45px;
+            padding: 17px 32px;
+            border: 1px solid rgba(205, 164, 255, 0.55);
+            border-radius: 50px;
+            background: rgba(123, 70, 177, 0.12);
+            color: #f0e3ff;
+            font-size: 10px;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: 0.35s;
+        }
+
+        .enter-button:hover {
+            background: rgba(151, 93, 211, 0.3);
+            box-shadow: 0 0 30px rgba(173, 116, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .footer {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 25px;
+            color: #837397;
+            font-size: 9px;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                padding: 24px 5%;
+            }
+
+            .brand {
+                font-size: 8px;
+                letter-spacing: 1px;
+            }
+
+            .description {
+                font-size: 12px;
+            }
+
+            .footer {
+                font-size: 7px;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="portrait-world">
+
+        <div class="stars" id="stars"></div>
+
+        <header class="header">
+
+            <a href="/universe.html" class="back-link">
+                ← BACK TO THE UNIVERSE
+            </a>
+
+            <div class="brand">
+                A WORLD OF ART AND TECHNOLOGY
+            </div>
+
+        </header>
+
+        <section class="content">
+
+            <p class="eyebrow">
+                WHERE ART MEETS INTELLIGENCE
+            </p>
+
+            <h1>
+                A Portrait
+                <span>That Comes Alive</span>
+            </h1>
+
+            <p class="description">
+                Sometimes a portrait is more than an image.
+                It can hold a moment, express a feeling,
+                and become something extraordinary
+                through the magic of technology.
+            </p>
+
+            <div class="portrait-frame">
+
+                <div class="frame-symbol">✦</div>
+
+                <div class="frame-caption">
+                    A MOMENT BEYOND STILLNESS
+                </div>
+
+            </div>
+
+            <button class="enter-button" id="enterPortrait">
+                DISCOVER THE EXPERIENCE →
+            </button>
+
+        </section>
+
+        <footer class="footer">
+            <span>ART</span>
+            <span>✦</span>
+            <span>IMAGINATION</span>
+            <span>✦</span>
+            <span>INTELLIGENCE</span>
+        </footer>
+
+    </main>
+
+    <script>
+        const starsContainer = document.getElementById('stars');
+
+        for (let i = 0; i < 120; i++) {
+
+            const star = document.createElement('span');
+
+            star.className = 'star';
+
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 5 + 's';
+
+            starsContainer.appendChild(star);
+        }
+
+        // Open the interactive portrait experience
+        document.getElementById('enterPortrait')
+            .addEventListener('click', () => {
+
+                window.location.href =
+                    '/src/worlds/portrait/experience.html';
+
+            });
+    </script>
+
+</body>
+</html>

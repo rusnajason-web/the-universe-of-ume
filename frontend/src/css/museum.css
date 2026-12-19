@@ -1,0 +1,367 @@
+
+/* --------------------------------------------------
+   MUSEUM BASE
+-------------------------------------------------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080817;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+}
+
+.museum {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at center,
+            #211638 0%,
+            #100d20 48%,
+            #050510 100%
+        );
+}
+
+/* --------------------------------------------------
+   BACKGROUND
+-------------------------------------------------- */
+
+.museum-background {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 50% 45%,
+            rgba(153, 91, 220, 0.13),
+            transparent 48%
+        ),
+        radial-gradient(
+            circle at 15% 85%,
+            rgba(98, 70, 170, 0.12),
+            transparent 35%
+        );
+
+    animation: backgroundGlow 8s ease-in-out infinite alternate;
+}
+
+.museum-stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.museum-star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: #e9d5ff;
+    box-shadow: 0 0 10px #c89aff;
+
+    animation: starTwinkle 3s ease-in-out infinite;
+}
+
+/* --------------------------------------------------
+   HEADER
+-------------------------------------------------- */
+
+.museum-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+
+    padding: 32px 55px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    z-index: 5;
+}
+
+.back-link {
+    color: #c5b1df;
+    text-decoration: none;
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    transition: color 0.3s ease;
+}
+
+.back-link:hover {
+    color: #ffffff;
+}
+
+.back-link span {
+    margin-right: 8px;
+    font-size: 15px;
+}
+
+.museum-brand {
+    color: #8e7da9;
+    font-size: 8px;
+    letter-spacing: 3px;
+}
+
+/* --------------------------------------------------
+   INTRODUCTION
+-------------------------------------------------- */
+
+.museum-intro {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 90%;
+    max-width: 750px;
+
+    text-align: center;
+    z-index: 3;
+
+    animation: introAppear 1.5s ease forwards;
+}
+
+.museum-eyebrow {
+    color: #c6a4ed;
+    font-size: 9px;
+    letter-spacing: 5px;
+    margin-bottom: 24px;
+}
+
+.museum-intro h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(55px, 8vw, 100px);
+    font-weight: 300;
+    line-height: 0.95;
+
+    color: #f5edff;
+    text-shadow: 0 0 35px rgba(188, 135, 255, 0.18);
+}
+
+.museum-intro h1 span {
+    display: block;
+    margin-top: 12px;
+
+    font-style: italic;
+    color: #c9a4f2;
+}
+
+.museum-divider {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+
+    margin: 32px auto;
+
+    color: #d3b1ff;
+    font-size: 13px;
+}
+
+.museum-divider span {
+    width: 55px;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #a77bd6
+    );
+}
+
+.museum-divider span:last-child {
+    transform: rotate(180deg);
+}
+
+.museum-description {
+    max-width: 440px;
+    margin: 0 auto;
+
+    color: #b9abc9;
+    font-size: 12px;
+    font-weight: 300;
+    line-height: 2.2;
+}
+
+.museum-subtitle {
+    margin-top: 25px;
+
+    color: #88769f;
+    font-size: 8px;
+    letter-spacing: 4px;
+}
+
+/* --------------------------------------------------
+   ENTER BUTTON
+-------------------------------------------------- */
+
+.museum-enter {
+    margin-top: 38px;
+    padding: 16px 27px;
+
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+
+    background: rgba(157, 102, 210, 0.08);
+
+    border: 1px solid rgba(195, 158, 240, 0.45);
+    border-radius: 2px;
+
+    color: #eadcff;
+    font-family: 'Inter', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    transition: all 0.4s ease;
+}
+
+.museum-enter:hover {
+    background: rgba(165, 105, 225, 0.2);
+
+    border-color: #d5b5ff;
+
+    box-shadow:
+        0 0 20px rgba(172, 111, 240, 0.2),
+        0 0 45px rgba(172, 111, 240, 0.08);
+
+    transform: translateY(-3px);
+}
+
+.button-arrow {
+    font-size: 16px;
+    transition: transform 0.3s ease;
+}
+
+.museum-enter:hover .button-arrow {
+    transform: translateX(5px);
+}
+
+/* --------------------------------------------------
+   FOOTER
+-------------------------------------------------- */
+
+.museum-footer {
+    position: absolute;
+    bottom: 28px;
+    left: 0;
+
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+
+    color: #756585;
+    font-size: 8px;
+    letter-spacing: 2px;
+
+    z-index: 4;
+}
+
+/* --------------------------------------------------
+   ANIMATIONS
+-------------------------------------------------- */
+
+@keyframes starTwinkle {
+    0%, 100% {
+        opacity: 0.2;
+        transform: scale(0.7);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.4);
+    }
+}
+
+@keyframes backgroundGlow {
+    from {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+
+@keyframes introAppear {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -46%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* --------------------------------------------------
+   MOBILE RESPONSIVENESS
+-------------------------------------------------- */
+
+@media (max-width: 600px) {
+
+    .museum-header {
+        padding: 23px 18px;
+    }
+
+    .back-link {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .museum-brand {
+        font-size: 6px;
+        letter-spacing: 1px;
+    }
+
+    .museum-eyebrow {
+        font-size: 8px;
+        letter-spacing: 3px;
+    }
+
+    .museum-intro h1 {
+        font-size: clamp(48px, 13vw, 70px);
+    }
+
+    .museum-description {
+        font-size: 10px;
+        max-width: 310px;
+    }
+
+    .museum-subtitle {
+        font-size: 7px;
+        letter-spacing: 2px;
+    }
+
+    .museum-enter {
+        padding: 14px 18px;
+        font-size: 8px;
+        gap: 15px;
+    }
+
+    .museum-footer {
+        font-size: 6px;
+        gap: 9px;
+    }
+}

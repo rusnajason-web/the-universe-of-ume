@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080817">
+
+    <title>Ume's Universe | A World of Wonders</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main id="universe">
+
+        <!-- 3D Galaxy -->
+        <canvas id="galaxyCanvas"></canvas>
+
+        <!-- Top Navigation -->
+        <header class="universe-header">
+
+            <a href="/" class="brand">Ume'S UNIVERSE</a>
+
+            <div class="header-note">
+                A LITTLE WORLD OF INFINITE WONDERS
+            </div>
+
+        </header>
+
+        <!-- Galaxy Introduction -->
+        <section class="universe-intro">
+
+            <p class="eyebrow">BEYOND THE ORDINARY</p>
+
+            <h1>Somewhere in the universe...</h1>
+
+            <p class="intro-description">
+                Four little worlds are waiting to be discovered.
+                Each one holds a different kind of wonder.
+            </p>
+
+            <div class="explore-hint">
+                <span class="hint-dot"></span>
+                EXPLORE THE GALAXY
+            </div>
+
+        </section>
+
+        <!-- Planet Information -->
+        <div id="planetInfo" class="planet-info">
+
+            <p id="planetName"></p>
+
+            <span id="planetDescription"></span>
+
+        </div>
+
+        <!-- Bottom Navigation -->
+        <footer class="universe-footer">
+
+            <span>MADE OF STARDUST</span>
+            <span>✦</span>
+            <span>WAITING TO BE DISCOVERED</span>
+
+        </footer>
+
+    </main>
+
+    <!-- Galaxy JavaScript -->
+    <script type="module" src="/src/worlds/galaxy/galaxy.js"></script>
+
+</body>
+</html>

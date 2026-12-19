@@ -1,0 +1,1192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080817">
+
+    <title>A Living Portrait | Ume</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(ellipse at center, #201333, #080817 75%);
+            color: #f5edff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            transition: background 1.2s ease;
+        }
+
+        body.face-present {
+            background: radial-gradient(ellipse at center, rgba(111,65,155,.65), #160d29 55%, #080817 100%);
+        }
+
+        body.expression-happy {
+            background: radial-gradient(ellipse at center, rgba(125,70,145,.72), #160d29 55%, #080817 100%);
+        }
+
+        body.expression-surprised {
+            background: radial-gradient(ellipse at center, rgba(75,85,155,.65), #160d29 55%, #080817 100%);
+        }
+
+        body.expression-curious {
+            background: radial-gradient(ellipse at center, rgba(75,105,165,.7), #160d29 55%, #080817 100%);
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            isolation: isolate;
+        }
+
+        .stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            border-radius: 50%;
+            background: #e5caff;
+            box-shadow: 0 0 12px #c18aff;
+            animation: twinkle 4s infinite ease-in-out;
+            transition: transform .7s ease, opacity .7s ease;
+        }
+
+        .star.attracted {
+            opacity: 1;
+            box-shadow: 0 0 18px #f4caff;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: .15; }
+            50% { opacity: 1; }
+        }
+
+        .ambient-glow {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(190,126,255,.12);
+            filter: blur(90px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0;
+            transform: translate(-50%,-50%);
+            transition: opacity 1s ease;
+        }
+
+        body.face-present .ambient-glow {
+            opacity: 1;
+        }
+
+        .ambient-particles {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .ambient-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #e6c4ff;
+            box-shadow: 0 0 14px #c28aff;
+            opacity: 0;
+            animation: floatParticle 7s linear infinite;
+        }
+
+        @keyframes floatParticle {
+            0% { transform: translateY(30px) scale(.4); opacity: 0; }
+            20% { opacity: .7; }
+            80% { opacity: .4; }
+            100% { transform: translateY(-120px) scale(1.2); opacity: 0; }
+        }
+
+        header {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 7%;
+        }
+
+        .back-link {
+            color: #d8c5ef;
+            text-decoration: none;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        .brand {
+            color: #aa95c8;
+            font-size: 9px;
+            letter-spacing: 3px;
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        .eyebrow {
+            color: #c69cf0;
+            font-size: 10px;
+            letter-spacing: 5px;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(40px,6vw,65px);
+            font-weight: 300;
+            margin-bottom: 12px;
+        }
+
+        h1 span {
+            color: #d4adff;
+            font-style: italic;
+        }
+
+        .description {
+            max-width: 490px;
+            color: #b8a9ca;
+            font-size: 12px;
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+
+        .portrait-container {
+            width: min(340px,85vw);
+            aspect-ratio: 3 / 4;
+            position: relative;
+            padding: 9px;
+            border: 1px solid rgba(208,164,255,.6);
+            border-radius: 180px 180px 22px 22px;
+            background: rgba(100,65,145,.12);
+            box-shadow: 0 0 35px rgba(174,112,255,.2), inset 0 0 30px rgba(174,112,255,.12);
+            animation: portraitGlow 4s ease-in-out infinite;
+            transition: box-shadow 1s ease, border-color 1s ease;
+        }
+
+        body.face-present .portrait-container {
+            border-color: rgba(238,202,255,.95);
+            box-shadow: 0 0 45px rgba(190,126,255,.55), 0 0 100px rgba(190,126,255,.22), inset 0 0 35px rgba(190,126,255,.2);
+        }
+
+        @keyframes portraitGlow {
+            0%,100% { box-shadow: 0 0 25px rgba(174,112,255,.2); }
+            50% { box-shadow: 0 0 65px rgba(174,112,255,.45); }
+        }
+
+        .camera-window {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: 170px 170px 15px 15px;
+            background: radial-gradient(circle,#302047,#100c1c);
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scaleX(-1);
+            display: none;
+        }
+
+        #faceCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            display: none;
+        }
+
+        .camera-placeholder {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .camera-symbol {
+            font-size: 65px;
+            color: #d2aaff;
+            text-shadow: 0 0 30px #a66bff;
+            margin-bottom: 20px;
+        }
+
+        .camera-placeholder p {
+            color: #c7b1df;
+            font-family: 'Cormorant Garamond',serif;
+            font-size: 22px;
+        }
+
+        .camera-placeholder small {
+            margin-top: 10px;
+            color: #9683ae;
+            font-size: 10px;
+            line-height: 1.7;
+        }
+
+        .camera-controls {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .expression-panel {
+            width: min(340px,85vw);
+            padding: 17px 20px;
+            border: 1px solid rgba(207,165,255,.25);
+            border-radius: 14px;
+            background: rgba(91,58,125,.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .expression-heading {
+            color: #a995bd;
+            font-size: 9px;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+
+        #expressionValue {
+            color: #e5caff;
+            font-family: 'Cormorant Garamond',serif;
+            font-size: 23px;
+            transition: color .4s ease;
+        }
+
+        #expressionDetail {
+            color: #a995bd;
+            font-size: 10px;
+            line-height: 1.7;
+            margin-top: 5px;
+        }
+
+        button {
+            padding: 15px 28px;
+            border: 1px solid rgba(207,165,255,.6);
+            border-radius: 40px;
+            background: rgba(128,75,180,.2);
+            color: #f3e7ff;
+            font-size: 10px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        button:hover:not(:disabled) {
+            background: rgba(159,103,211,.4);
+            box-shadow: 0 0 25px rgba(185,131,255,.35);
+            transform: translateY(-2px);
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        #status {
+            min-height: 20px;
+            max-width: 340px;
+            color: #bba8d1;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        footer {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 24px;
+            color: #847397;
+            font-size: 9px;
+            letter-spacing: 3px;
+        }
+
+        @media (max-width:600px) {
+            header { padding: 22px 5%; }
+            .brand { font-size: 7px; letter-spacing: 1px; }
+            .back-link { font-size: 8px; }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            .star,.ambient-particle,.portrait-container { animation: none; }
+            * { scroll-behavior: auto !important; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="page">
+
+        <div class="stars" id="stars"></div>
+        <div class="ambient-glow" id="ambientGlow"></div>
+        <div class="ambient-particles" id="ambientParticles"></div>
+
+        <header>
+            <a href="/src/worlds/portrait/portrait.html" class="back-link">← BACK</a>
+            <div class="brand">A PORTRAIT BEYOND STILLNESS</div>
+        </header>
+
+        <section class="content">
+
+            <p class="eyebrow">A MOMENT IN THE MAKING</p>
+
+            <h1>The Living <span>Portrait</span></h1>
+
+            <p class="description">
+                Every face tells a story.
+                Every moment holds a little magic.
+                Step into this frame and let the world
+                become a little more alive.
+            </p>
+
+            <div class="portrait-container">
+                <div class="camera-window">
+
+                    <div class="camera-placeholder" id="placeholder">
+                        <div class="camera-symbol">✦</div>
+                        <p>A portrait awaits...</p>
+                        <small>
+                            Activate the camera to bring
+                            this magical frame to life.
+                        </small>
+                    </div>
+
+                    <video id="camera" autoplay playsinline muted></video>
+                    <canvas id="faceCanvas"></canvas>
+
+                </div>
+            </div>
+
+            <div class="camera-controls">
+
+                <button id="startCamera">ACTIVATE THE PORTRAIT</button>
+                <button id="stopCamera" disabled>CLOSE THE PORTRAIT</button>
+
+                <div class="expression-panel">
+                    <p class="expression-heading">EXPRESSION RECOGNITION</p>
+                    <p id="expressionValue">Waiting for a portrait...</p>
+                    <p id="expressionDetail">Activate the camera to begin.</p>
+                </div>
+
+                <p id="status" aria-live="polite">
+                    Your camera will only start after you give permission.
+                </p>
+
+            </div>
+
+        </section>
+
+        <footer>ART ✦ TECHNOLOGY ✦ A LITTLE MAGIC</footer>
+
+    </main>
+
+    <script type="module">
+
+        import {
+            FaceLandmarker,
+            FilesetResolver
+        } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm';
+
+        // Background stars
+        const starsContainer = document.getElementById('stars');
+        const starElements = [];
+
+        for (let i = 0; i < 110; i++) {
+            const star = document.createElement('span');
+            star.className = 'star';
+
+            const x = Math.random() * 100;
+            const y = Math.random() * 100;
+
+            star.style.left = x + '%';
+            star.style.top = y + '%';
+            star.style.animationDelay = Math.random() * 5 + 's';
+
+            starsContainer.appendChild(star);
+            starElements.push({ element: star, x, y });
+        }
+
+        // Ambient floating particles
+        const ambientParticles = document.getElementById('ambientParticles');
+
+        for (let i = 0; i < 24; i++) {
+            const particle = document.createElement('span');
+
+            particle.className = 'ambient-particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = (30 + Math.random() * 70) + '%';
+            particle.style.animationDelay = Math.random() * 8 + 's';
+            particle.style.animationDuration = (5 + Math.random() * 6) + 's';
+
+            ambientParticles.appendChild(particle);
+        }
+
+        // Camera elements
+        const video = document.getElementById('camera');
+        const placeholder = document.getElementById('placeholder');
+        const startButton = document.getElementById('startCamera');
+        const stopButton = document.getElementById('stopCamera');
+        const statusText = document.getElementById('status');
+
+        const faceCanvas = document.getElementById('faceCanvas');
+        const ctx = faceCanvas.getContext('2d');
+        const ambientGlow = document.getElementById('ambientGlow');
+
+        const expressionValue = document.getElementById('expressionValue');
+        const expressionDetail = document.getElementById('expressionDetail');
+
+        let cameraStream = null;
+        let faceLandmarker = null;
+        let detectionActive = false;
+        let animationFrameId = null;
+        let lastVideoTime = -1;
+        let previousFaceCount = -1;
+
+        let particles = [];
+        let previousNosePosition = null;
+        let lastMovementEffect = 0;
+
+        let faceVisible = false;
+        let lastBackgroundUpdate = 0;
+
+        let targetGlowX = window.innerWidth / 2;
+        let targetGlowY = window.innerHeight / 2;
+
+        let currentGlowX = targetGlowX;
+        let currentGlowY = targetGlowY;
+
+        let currentExpression = 'neutral';
+        let lastExpressionChange = 0;
+
+        // Load MediaPipe
+        async function loadFaceLandmarker() {
+
+            statusText.textContent =
+                'Awakening the portrait intelligence...';
+
+            const vision = await FilesetResolver.forVisionTasks(
+                'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'
+            );
+
+            faceLandmarker = await FaceLandmarker.createFromOptions(
+                vision,
+                {
+                    baseOptions: {
+                        modelAssetPath:
+                            'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',
+                        delegate: 'CPU'
+                    },
+
+                    runningMode: 'VIDEO',
+                    numFaces: 1,
+                    outputFaceBlendshapes: true,
+
+                    minFaceDetectionConfidence: 0.5,
+                    minFacePresenceConfidence: 0.5,
+                    minTrackingConfidence: 0.5
+                }
+            );
+        }
+
+        // Draw facial landmark connections
+        function drawConnections(landmarks, connections, color, lineWidth) {
+
+            if (!connections) return;
+
+            ctx.beginPath();
+
+            connections.forEach(connection => {
+
+                const start = landmarks[connection.start];
+                const end = landmarks[connection.end];
+
+                if (!start || !end) return;
+
+                ctx.moveTo(
+                    (1 - start.x) * faceCanvas.width,
+                    start.y * faceCanvas.height
+                );
+
+                ctx.lineTo(
+                    (1 - end.x) * faceCanvas.width,
+                    end.y * faceCanvas.height
+                );
+            });
+
+            ctx.strokeStyle = color;
+            ctx.lineWidth = lineWidth;
+            ctx.stroke();
+        }
+
+        // Create magical particles
+        function createParticles(x, y, amount) {
+
+            for (let i = 0; i < amount; i++) {
+
+                particles.push({
+                    x,
+                    y,
+                    vx: (Math.random() - 0.5) * 2.5,
+                    vy: (Math.random() - 0.5) * 2.5,
+                    size: Math.random() * 2.5 + 1,
+                    life: 1,
+                    color: Math.random() > 0.5 ? '#e7c5ff' : '#ffb8e4'
+                });
+            }
+
+            if (particles.length > 180) {
+                particles.splice(0, particles.length - 180);
+            }
+        }
+
+        // Animate particles
+        function updateParticles() {
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+
+                const particle = particles[i];
+
+                particle.x += particle.vx;
+                particle.y += particle.vy;
+                particle.life -= 0.018;
+
+                if (particle.life <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = particle.life;
+                ctx.fillStyle = particle.color;
+                ctx.shadowColor = particle.color;
+                ctx.shadowBlur = 12;
+
+                ctx.beginPath();
+                ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.restore();
+            }
+        }
+
+        // Eye glow
+        function drawEyeGlow(landmarks) {
+
+            [33, 263].forEach(index => {
+
+                const eye = landmarks[index];
+                if (!eye) return;
+
+                const x = (1 - eye.x) * faceCanvas.width;
+                const y = eye.y * faceCanvas.height;
+
+                const gradient = ctx.createRadialGradient(x, y, 2, x, y, 25);
+
+                gradient.addColorStop(0, 'rgba(211,166,255,.30)');
+                gradient.addColorStop(1, 'rgba(211,166,255,0)');
+
+                ctx.save();
+                ctx.fillStyle = gradient;
+                ctx.beginPath();
+                ctx.arc(x, y, 25, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            });
+        }
+
+        // Read blendshape score
+        function getBlendshapeScore(categories, categoryName) {
+
+            const category = categories.find(
+                item => item.categoryName === categoryName
+            );
+
+            return category ? category.score : 0;
+        }
+
+        // Recognize facial expressions
+        function detectExpression(blendshapes) {
+
+            if (!blendshapes || !blendshapes.length) {
+                return 'neutral';
+            }
+
+            const categories = blendshapes[0].categories;
+
+            const smileLeft = getBlendshapeScore(categories, 'mouthSmileLeft');
+            const smileRight = getBlendshapeScore(categories, 'mouthSmileRight');
+            const jawOpen = getBlendshapeScore(categories, 'jawOpen');
+
+            const browInnerUp = getBlendshapeScore(categories, 'browInnerUp');
+            const browOuterLeft = getBlendshapeScore(categories, 'browOuterUpLeft');
+            const browOuterRight = getBlendshapeScore(categories, 'browOuterUpRight');
+
+            const blinkLeft = getBlendshapeScore(categories, 'eyeBlinkLeft');
+            const blinkRight = getBlendshapeScore(categories, 'eyeBlinkRight');
+
+            const smile = (smileLeft + smileRight) / 2;
+            const raisedBrows = (browOuterLeft + browOuterRight) / 2;
+
+            // Blink detection
+            if (blinkLeft > 0.65 || blinkRight > 0.65) {
+                return 'blinking';
+            }
+
+            // Smile detection
+            if (smile > 0.45) {
+                return 'happy';
+            }
+
+            // Surprise: raised brows together with open mouth
+            if (
+                jawOpen > 0.35 &&
+                (browInnerUp > 0.2 || raisedBrows > 0.25)
+            ) {
+                return 'surprised';
+            }
+
+            // NEW: Independent eyebrow-raise detection
+            if (
+                browInnerUp > 0.35 ||
+                raisedBrows > 0.38
+            ) {
+                return 'curious';
+            }
+
+            return 'neutral';
+        }
+
+        // Update expression and atmosphere
+        function updateExpression(expression, now) {
+
+            if (
+                expression === currentExpression &&
+                now - lastExpressionChange < 700
+            ) {
+                return;
+            }
+
+            if (
+                expression !== currentExpression &&
+                now - lastExpressionChange < 350
+            ) {
+                return;
+            }
+
+            currentExpression = expression;
+            lastExpressionChange = now;
+
+            document.body.classList.remove(
+                'expression-happy',
+                'expression-surprised',
+                'expression-curious'
+            );
+
+            if (expression === 'happy') {
+
+                expressionValue.textContent = 'A beautiful smile ✦';
+                expressionDetail.textContent =
+                    'The portrait has noticed a smile.';
+                expressionValue.style.color = '#ffc9ed';
+
+                document.body.classList.add('expression-happy');
+
+            } else if (expression === 'surprised') {
+
+                expressionValue.textContent = 'A moment of wonder ✧';
+                expressionDetail.textContent =
+                    'The portrait has noticed raised brows and an open mouth.';
+                expressionValue.style.color = '#c9d5ff';
+
+                document.body.classList.add('expression-surprised');
+
+            } else if (expression === 'curious') {
+
+                expressionValue.textContent = 'A curious little wonder ✧';
+                expressionDetail.textContent =
+                    'The portrait noticed a gentle lift of the eyebrows.';
+                expressionValue.style.color = '#b9d5ff';
+
+                document.body.classList.add('expression-curious');
+
+            } else if (expression === 'blinking') {
+
+                expressionValue.textContent = 'A little blink ✦';
+                expressionDetail.textContent =
+                    'Even the smallest movements become part of the portrait.';
+                expressionValue.style.color = '#e8caff';
+
+            } else {
+
+                expressionValue.textContent = 'A quiet moment';
+                expressionDetail.textContent =
+                    'The portrait is observing your facial movements.';
+                expressionValue.style.color = '#e5caff';
+            }
+
+            if (expression !== 'neutral' && expression !== 'blinking') {
+
+                createParticles(
+                    faceCanvas.width / 2,
+                    faceCanvas.height / 2,
+                    expression === 'curious' ? 12 : 5
+                );
+            }
+        }
+
+        // Update background from face position
+        function updateBackground(landmarks, now) {
+
+            if (!landmarks || !landmarks.length) return;
+            if (now - lastBackgroundUpdate < 80) return;
+
+            lastBackgroundUpdate = now;
+
+            const nose = landmarks[1];
+            if (!nose) return;
+
+            const faceX = 1 - nose.x;
+            const faceY = nose.y;
+
+            targetGlowX = faceX * window.innerWidth;
+            targetGlowY = faceY * window.innerHeight;
+
+            if (!faceVisible) {
+
+                faceVisible = true;
+                document.body.classList.add('face-present');
+
+                starElements.forEach(star => {
+                    star.element.classList.add('attracted');
+                });
+            }
+
+            starElements.forEach(star => {
+
+                const dx = faceX * 100 - star.x;
+                const dy = faceY * 100 - star.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+
+                if (distance < 22) {
+
+                    const pull = (22 - distance) * 0.035;
+
+                    star.element.style.transform =
+                        `translate(${dx * pull}px, ${dy * pull}px) scale(1.6)`;
+
+                } else {
+
+                    star.element.style.transform =
+                        'translate(0, 0) scale(1)';
+                }
+            });
+        }
+
+        // Reset background
+        function resetBackground() {
+
+            faceVisible = false;
+
+            document.body.classList.remove(
+                'face-present',
+                'expression-happy',
+                'expression-surprised',
+                'expression-curious'
+            );
+
+            starElements.forEach(star => {
+                star.element.classList.remove('attracted');
+                star.element.style.transform = 'translate(0,0) scale(1)';
+            });
+
+            targetGlowX = window.innerWidth / 2;
+            targetGlowY = window.innerHeight / 2;
+
+            currentExpression = 'neutral';
+
+            expressionValue.textContent = 'Waiting for a portrait...';
+            expressionDetail.textContent = 'Activate the camera to begin.';
+            expressionValue.style.color = '#e5caff';
+        }
+
+        // Animate ambient glow
+        function animateAmbientGlow() {
+
+            currentGlowX += (targetGlowX - currentGlowX) * 0.045;
+            currentGlowY += (targetGlowY - currentGlowY) * 0.045;
+
+            ambientGlow.style.left = currentGlowX + 'px';
+            ambientGlow.style.top = currentGlowY + 'px';
+
+            requestAnimationFrame(animateAmbientGlow);
+        }
+
+        animateAmbientGlow();
+
+        // React to head movement
+        function reactToMovement(landmarks, now) {
+
+            const nose = landmarks[1];
+            if (!nose) return;
+
+            if (previousNosePosition) {
+
+                const dx = nose.x - previousNosePosition.x;
+                const dy = nose.y - previousNosePosition.y;
+                const movement = Math.sqrt(dx * dx + dy * dy);
+
+                if (movement > 0.018 && now - lastMovementEffect > 180) {
+
+                    createParticles(
+                        (1 - nose.x) * faceCanvas.width,
+                        nose.y * faceCanvas.height,
+                        3
+                    );
+
+                    lastMovementEffect = now;
+                }
+            }
+
+            previousNosePosition = { x: nose.x, y: nose.y };
+        }
+
+        // Draw face landmarks
+        function drawLandmarks(landmarks, now) {
+
+            const width = faceCanvas.width;
+            const height = faceCanvas.height;
+
+            updateBackground(landmarks, now);
+
+            ctx.save();
+            ctx.shadowColor = '#bd8aff';
+            ctx.shadowBlur = 5;
+
+            drawConnections(
+                landmarks,
+                FaceLandmarker.FACE_LANDMARKS_TESSELATION,
+                'rgba(203,163,255,.48)',
+                .65
+            );
+
+            ctx.shadowBlur = 14;
+
+            drawConnections(
+                landmarks,
+                FaceLandmarker.FACE_LANDMARKS_FACE_OVAL,
+                '#e4c7ff',
+                2
+            );
+
+            drawConnections(
+                landmarks,
+                FaceLandmarker.FACE_LANDMARKS_LIPS,
+                '#ffb8e4',
+                1.7
+            );
+
+            drawConnections(
+                landmarks,
+                FaceLandmarker.FACE_LANDMARKS_LEFT_EYE,
+                '#d5b5ff',
+                1.7
+            );
+
+            drawConnections(
+                landmarks,
+                FaceLandmarker.FACE_LANDMARKS_RIGHT_EYE,
+                '#d5b5ff',
+                1.7
+            );
+
+            drawConnections(
+                landmarks,
+                FaceLandmarker.FACE_LANDMARKS_LEFT_IRIS,
+                '#f4d5ff',
+                1.5
+            );
+
+            drawConnections(
+                landmarks,
+                FaceLandmarker.FACE_LANDMARKS_RIGHT_IRIS,
+                '#f4d5ff',
+                1.5
+            );
+
+            ctx.restore();
+
+            drawEyeGlow(landmarks);
+
+            ctx.save();
+            ctx.fillStyle = '#f1dfff';
+            ctx.shadowColor = '#bd8aff';
+            ctx.shadowBlur = 8;
+
+            landmarks.forEach(point => {
+
+                const x = (1 - point.x) * width;
+                const y = point.y * height;
+
+                ctx.beginPath();
+                ctx.arc(x, y, 1.1, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            ctx.restore();
+
+            reactToMovement(landmarks, now);
+        }
+
+        // Continuous face tracking
+        function detectFaceLandmarks() {
+
+            if (!detectionActive || !faceLandmarker) return;
+
+            if (video.readyState >= 2 && video.currentTime !== lastVideoTime) {
+
+                lastVideoTime = video.currentTime;
+
+                const width = faceCanvas.clientWidth;
+                const height = faceCanvas.clientHeight;
+
+                if (faceCanvas.width !== width || faceCanvas.height !== height) {
+                    faceCanvas.width = width;
+                    faceCanvas.height = height;
+                }
+
+                ctx.clearRect(0, 0, faceCanvas.width, faceCanvas.height);
+
+                const now = performance.now();
+
+                const results = faceLandmarker.detectForVideo(video, now);
+                const faces = results.faceLandmarks || [];
+
+                if (faces.length > 0) {
+
+                    faces.forEach(landmarks => {
+                        drawLandmarks(landmarks, now);
+                    });
+
+                    const expression = detectExpression(results.faceBlendshapes);
+                    updateExpression(expression, now);
+
+                    if (previousFaceCount !== faces.length) {
+
+                        statusText.textContent =
+                            'Your portrait is alive. Try smiling or moving your head ✦';
+
+                        previousFaceCount = faces.length;
+                    }
+
+                } else {
+
+                    previousFacePositionReset();
+                    resetBackground();
+
+                    if (previousFaceCount !== 0) {
+
+                        statusText.textContent =
+                            'The portrait is waiting for a face...';
+
+                        previousFaceCount = 0;
+                    }
+                }
+
+                updateParticles();
+            }
+
+            animationFrameId = requestAnimationFrame(detectFaceLandmarks);
+        }
+
+        // Reset face movement tracking
+        function previousFacePositionReset() {
+            previousNosePosition = null;
+        }
+
+        // Activate camera
+        startButton.addEventListener('click', async () => {
+
+            if (
+                !navigator.mediaDevices ||
+                !navigator.mediaDevices.getUserMedia
+            ) {
+
+                statusText.textContent =
+                    'Camera access is unavailable. Please use Chrome through the local development server.';
+
+                return;
+            }
+
+            startButton.disabled = true;
+            statusText.textContent = 'Waiting for camera permission...';
+
+            try {
+
+                cameraStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: 'user' },
+                    audio: false
+                });
+
+                video.srcObject = cameraStream;
+                await video.play();
+
+                video.style.display = 'block';
+                placeholder.style.display = 'none';
+                faceCanvas.style.display = 'block';
+
+                stopButton.disabled = false;
+
+                if (!faceLandmarker) {
+                    await loadFaceLandmarker();
+                }
+
+                detectionActive = true;
+
+                previousFaceCount = -1;
+                lastVideoTime = -1;
+                previousNosePosition = null;
+                particles = [];
+
+                statusText.textContent =
+                    'The living portrait is ready. Look into the frame ✦';
+
+                detectFaceLandmarks();
+
+            } catch (error) {
+
+                console.error('Portrait error:', error);
+
+                if (cameraStream) {
+                    cameraStream.getTracks().forEach(track => track.stop());
+                    cameraStream = null;
+                }
+
+                video.srcObject = null;
+                video.style.display = 'none';
+                faceCanvas.style.display = 'none';
+                placeholder.style.display = 'flex';
+
+                resetBackground();
+
+                startButton.disabled = false;
+                stopButton.disabled = true;
+
+                if (error.name === 'NotAllowedError') {
+
+                    statusText.textContent =
+                        'Camera permission was denied. Allow camera access in Chrome settings and try again.';
+
+                } else if (error.name === 'NotFoundError') {
+
+                    statusText.textContent =
+                        'No camera was found on this device.';
+
+                } else {
+
+                    statusText.textContent =
+                        'The portrait could not load. Check your internet connection and try again.';
+                }
+            }
+        });
+
+        // Close camera
+        stopButton.addEventListener('click', () => {
+
+            detectionActive = false;
+
+            if (animationFrameId) {
+                cancelAnimationFrame(animationFrameId);
+                animationFrameId = null;
+            }
+
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(track => track.stop());
+                cameraStream = null;
+            }
+
+            video.srcObject = null;
+            video.style.display = 'none';
+            faceCanvas.style.display = 'none';
+
+            ctx.clearRect(0, 0, faceCanvas.width, faceCanvas.height);
+
+            placeholder.style.display = 'flex';
+
+            startButton.disabled = false;
+            stopButton.disabled = true;
+
+            particles = [];
+            previousNosePosition = null;
+            previousFaceCount = -1;
+            lastVideoTime = -1;
+
+            resetBackground();
+
+            statusText.textContent =
+                'The portrait is resting. You can bring it to life again anytime.';
+        });
+
+        // Release camera when leaving page
+        window.addEventListener('pagehide', () => {
+
+            detectionActive = false;
+
+            if (animationFrameId) {
+                cancelAnimationFrame(animationFrameId);
+            }
+
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(track => track.stop());
+            }
+        });
+
+    </script>
+
+</body>
+</html>

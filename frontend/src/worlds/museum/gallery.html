@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Museum of Ume | The Exhibition</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/src/css/museum.css">
+
+    <style>
+        body {
+            overflow-y: auto;
+        }
+
+        .gallery-page {
+            min-height: 100vh;
+            position: relative;
+            padding: 130px 7% 80px;
+            background:
+                radial-gradient(ellipse at 50% 20%, #26173b, #0c0a19 65%, #050510);
+        }
+
+        .gallery-heading {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .gallery-heading p {
+            color: #c5a4ed;
+            font-size: 9px;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+        }
+
+        .gallery-heading h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(48px, 7vw, 82px);
+            font-weight: 300;
+            color: #f0e3ff;
+        }
+
+        .gallery-heading h1 span {
+            color: #c39be9;
+            font-style: italic;
+        }
+
+        .gallery-intro {
+            color: #a99bb9;
+            font-size: 12px;
+            line-height: 2;
+            max-width: 480px;
+            margin: 20px auto 0;
+        }
+
+        /* UME'S FEATURED PHOTOGRAPH */
+
+        .featured-portrait {
+            max-width: 430px;
+            margin: 0 auto 85px;
+            text-align: center;
+        }
+
+        .portrait-frame {
+            padding: 12px;
+            border: 1px solid rgba(196, 158, 235, 0.4);
+            background: linear-gradient(
+                145deg,
+                rgba(151, 103, 202, 0.2),
+                rgba(28, 20, 46, 0.5)
+            );
+            box-shadow: 0 0 45px rgba(157, 104, 220, 0.13);
+        }
+
+        .portrait-frame img {
+            display: block;
+            width: 100%;
+            max-height: 520px;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .portrait-caption {
+            margin-top: 22px;
+            color: #c5a4ed;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 25px;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .exhibition-grid {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 35px;
+        }
+
+        .exhibit {
+            position: relative;
+            min-height: 320px;
+            padding: 38px;
+            overflow: hidden;
+            border: 1px solid rgba(196, 158, 235, 0.2);
+            background: linear-gradient(
+                145deg,
+                rgba(151, 103, 202, 0.12),
+                rgba(28, 20, 46, 0.35)
+            );
+            transition: transform 0.5s, border-color 0.5s;
+        }
+
+        .exhibit:hover {
+            transform: translateY(-8px);
+            border-color: rgba(210, 174, 255, 0.7);
+        }
+
+        .exhibit-number {
+            color: #a98bc7;
+            font-size: 9px;
+            letter-spacing: 3px;
+        }
+
+        .exhibit-art {
+            height: 125px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 65px;
+            color: #d5b5ff;
+            text-shadow: 0 0 30px rgba(184, 132, 255, 0.65);
+            transition: transform 0.5s;
+        }
+
+        .exhibit:hover .exhibit-art {
+            transform: scale(1.12);
+        }
+
+        .exhibit h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            font-size: 30px;
+            color: #f0e4ff;
+            margin-bottom: 12px;
+        }
+
+        .exhibit-description {
+            color: #a99bb9;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .exhibit-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #d5b5ff;
+            font-size: 8px;
+            letter-spacing: 2px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .exhibit-link:hover {
+            color: #ffffff;
+        }
+
+        .gallery-footer {
+            margin-top: 85px;
+            text-align: center;
+            color: #82718f;
+            font-size: 8px;
+            letter-spacing: 3px;
+        }
+
+        .gallery-back {
+            position: absolute;
+            top: 35px;
+            left: 6%;
+            color: #c5b1df;
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .gallery-back:hover {
+            color: white;
+        }
+
+        @media (max-width: 700px) {
+            .gallery-page {
+                padding: 110px 6% 50px;
+            }
+
+            .exhibition-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .exhibit {
+                min-height: 290px;
+                padding: 28px;
+            }
+
+            .gallery-heading {
+                margin-bottom: 45px;
+            }
+
+            .featured-portrait {
+                margin-bottom: 60px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="gallery-page">
+
+        <a href="/src/worlds/museum/museum.html" class="gallery-back">
+            ← BACK TO MUSEUM ENTRANCE
+        </a>
+
+        <section class="gallery-heading">
+
+            <p>AN EXHIBITION OF LITTLE WONDERS</p>
+
+            <h1>
+                The Art of
+                <span>Ume</span>
+            </h1>
+
+            <div class="gallery-intro">
+                Every person carries a universe within.
+                Here are four little windows into a world
+                waiting to be discovered.
+            </div>
+
+        </section>
+
+        <!-- UME'S FEATURED PHOTOGRAPH -->
+
+        <section class="featured-portrait">
+
+            <div class="portrait-frame">
+                <img
+                    src="/ume-photo-2.jpeg"
+                    alt="A portrait of Ume"
+                >
+            </div>
+
+            <p class="portrait-caption">
+                A moment in her own universe.
+            </p>
+
+        </section>
+
+        <section class="exhibition-grid">
+
+            <!-- EXHIBIT 01 -->
+
+            <article class="exhibit">
+
+                <span class="exhibit-number">EXHIBIT 01</span>
+
+                <div class="exhibit-art">✦</div>
+
+                <h2>The Little Things</h2>
+
+                <p class="exhibit-description">
+                    A celebration of the little details
+                    that make ordinary moments extraordinary.
+                </p>
+
+                <a href="/src/worlds/museum/little-things.html"
+                   class="exhibit-link">
+                    DISCOVER MORE →
+                </a>
+
+            </article>
+
+            <!-- EXHIBIT 02 -->
+
+            <article class="exhibit">
+
+                <span class="exhibit-number">EXHIBIT 02</span>
+
+                <div class="exhibit-art">☾</div>
+
+                <h2>A Beautiful Mind</h2>
+
+                <p class="exhibit-description">
+                    An imaginary collection of thoughts,
+                    dreams, curiosity and endless possibilities.
+                </p>
+
+                <a href="/src/worlds/museum/beautiful-mind.html"
+                   class="exhibit-link">
+                    DISCOVER MORE →
+                </a>
+
+            </article>
+
+            <!-- EXHIBIT 03 -->
+
+            <article class="exhibit">
+
+                <span class="exhibit-number">EXHIBIT 03</span>
+
+                <div class="exhibit-art">❀</div>
+
+                <h2>The Art of Being Her</h2>
+
+                <p class="exhibit-description">
+                    A little tribute to individuality,
+                    grace and the beauty of being oneself.
+                </p>
+
+                <a href="/src/worlds/museum/art-of-being-her.html"
+                   class="exhibit-link">
+                    DISCOVER MORE →
+                </a>
+
+            </article>
+
+            <!-- EXHIBIT 04 -->
+
+            <article class="exhibit">
+
+                <span class="exhibit-number">EXHIBIT 04</span>
+
+                <div class="exhibit-art">∞</div>
+
+                <h2>Beyond Imagination</h2>
+
+                <p class="exhibit-description">
+                    Because some stories cannot be explained.
+                    They can only be experienced.
+                </p>
+
+                <a href="/src/worlds/museum/beyond-imagination.html"
+                   class="exhibit-link">
+                    DISCOVER MORE →
+                </a>
+
+            </article>
+
+        </section>
+
+        <footer class="gallery-footer">
+            A LITTLE WORLD CREATED WITH WONDER ✦
+        </footer>
+
+    </main>
+
+</body>
+</html>

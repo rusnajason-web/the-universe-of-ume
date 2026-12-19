@@ -1,0 +1,1438 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080817">
+    <title>Ume's Living Garden</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            background: #080817;
+            font-family: Georgia, serif;
+            color: white;
+        }
+
+        .garden {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 50% 100%, #254b3b 0%, transparent 50%),
+                radial-gradient(ellipse at 15% 20%, #252044 0%, transparent 40%),
+                linear-gradient(#090a20 0%, #101b2b 65%, #152d29 100%);
+        }
+
+        .moon {
+            position: absolute;
+            top: 10%;
+            right: 15%;
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            background: #e6e6ce;
+            box-shadow:
+                0 0 30px rgba(235, 239, 205, 0.5),
+                0 0 90px rgba(235, 239, 205, 0.15);
+            opacity: 0.8;
+        }
+
+        .heading {
+            position: absolute;
+            top: 7%;
+            width: 100%;
+            text-align: center;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .heading h1 {
+            font-weight: normal;
+            font-size: clamp(25px, 5vw, 43px);
+            letter-spacing: 2px;
+            color: #e8f4e7;
+            text-shadow: 0 0 20px rgba(171, 255, 206, 0.4);
+        }
+
+        .heading p {
+            margin-top: 12px;
+            color: #b7cdbd;
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        .ground {
+            position: absolute;
+            bottom: -15%;
+            left: -10%;
+            width: 120%;
+            height: 45%;
+            border-radius: 50% 50% 0 0;
+            background:
+                radial-gradient(ellipse at 50% 0%, #426c4d, #193d35 55%, #0c211f 100%);
+            box-shadow: 0 -20px 80px rgba(100, 255, 160, 0.08);
+        }
+
+        /* ENCHANTED TREE */
+
+        .magical-tree {
+            position: absolute;
+            left: 17%;
+            bottom: 20%;
+            width: 210px;
+            height: 310px;
+            z-index: 1;
+            pointer-events: none;
+            animation: treeGlow 5s ease-in-out infinite alternate;
+        }
+
+        .tree-trunk {
+            position: absolute;
+            bottom: 0;
+            left: 91px;
+            width: 29px;
+            height: 185px;
+            border-radius: 50% 50% 12px 12px;
+            background: linear-gradient(
+                90deg,
+                #254333,
+                #8bc58a,
+                #385f42,
+                #183b32
+            );
+            box-shadow:
+                0 0 15px rgba(151, 255, 174, 0.3),
+                0 0 35px rgba(110, 255, 155, 0.15);
+            transform: rotate(-3deg);
+        }
+
+        .tree-branch {
+            position: absolute;
+            height: 11px;
+            border-radius: 100%;
+            background: linear-gradient(
+                90deg,
+                #254333,
+                #8bc58a,
+                #315d40
+            );
+            box-shadow: 0 0 12px rgba(145, 255, 170, 0.25);
+            transform-origin: left center;
+        }
+
+        .branch-one {
+            width: 95px;
+            left: 100px;
+            bottom: 130px;
+            transform: rotate(-140deg);
+        }
+
+        .branch-two {
+            width: 100px;
+            left: 105px;
+            bottom: 155px;
+            transform: rotate(-35deg);
+        }
+
+        .branch-three {
+            width: 85px;
+            left: 105px;
+            bottom: 95px;
+            transform: rotate(145deg);
+        }
+
+        .branch-four {
+            width: 80px;
+            left: 108px;
+            bottom: 115px;
+            transform: rotate(-10deg);
+        }
+
+        .tree-leaves {
+            position: absolute;
+            inset: 0;
+        }
+
+        .tree-leaf {
+            position: absolute;
+            width: 17px;
+            height: 24px;
+            border-radius: 80% 10% 80% 10%;
+            background: var(--leaf-color);
+            box-shadow:
+                0 0 10px var(--leaf-glow),
+                0 0 23px var(--leaf-glow);
+            transform: rotate(var(--leaf-rotation));
+            animation: leafPulse var(--leaf-speed) ease-in-out infinite alternate;
+            animation-delay: var(--leaf-delay);
+        }
+
+        @keyframes treeGlow {
+            from { filter: brightness(0.85); }
+            to { filter: brightness(1.3); }
+        }
+
+        @keyframes leafPulse {
+            from {
+                opacity: 0.55;
+                scale: 0.9;
+            }
+            to {
+                opacity: 1;
+                scale: 1.15;
+            }
+        }
+
+        /* FLOWERS */
+
+        .flowers {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .flower {
+            position: absolute;
+            bottom: 22%;
+            width: 12px;
+            height: 90px;
+            transform-origin: bottom center;
+            animation: sway 4s ease-in-out infinite alternate;
+            pointer-events: auto;
+            cursor: pointer;
+        }
+
+        .stem {
+            position: absolute;
+            bottom: 0;
+            left: 5px;
+            width: 3px;
+            height: 65px;
+            border-radius: 10px;
+            background: linear-gradient(#8ccf83, #285d43);
+        }
+
+        .petals {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 35px;
+            height: 35px;
+            transform: translateX(-50%);
+            transition: filter 0.5s ease;
+        }
+
+        .petal {
+            position: absolute;
+            left: 11px;
+            top: 0;
+            width: 13px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--flower-color);
+            box-shadow: 0 0 15px var(--flower-glow);
+            transform-origin: 50% 17px;
+            transition: transform 0.6s ease, box-shadow 0.6s ease;
+        }
+
+        .petal:nth-child(2) { transform: rotate(72deg); }
+        .petal:nth-child(3) { transform: rotate(144deg); }
+        .petal:nth-child(4) { transform: rotate(216deg); }
+        .petal:nth-child(5) { transform: rotate(288deg); }
+
+        .center {
+            position: absolute;
+            top: 13px;
+            left: 13px;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #fff4b0;
+            box-shadow: 0 0 12px #fff4b0;
+            transition: 0.5s ease;
+        }
+
+        .flower.bloomed .petal {
+            box-shadow:
+                0 0 20px var(--flower-glow),
+                0 0 35px var(--flower-glow);
+        }
+
+        .flower.bloomed .petals {
+            filter: brightness(1.5);
+        }
+
+        .flower.bloomed .center {
+            transform: scale(1.5);
+            box-shadow: 0 0 25px #fff4b0;
+        }
+
+        /* FIREFLIES */
+
+        .firefly {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #d9ff9b;
+            box-shadow:
+                0 0 8px #d9ff9b,
+                0 0 20px #b9ff80;
+            animation: float 5s ease-in-out infinite alternate;
+        }
+
+        /* BUTTERFLIES */
+
+        .butterflies {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .butterfly {
+            position: absolute;
+            width: 38px;
+            height: 30px;
+            animation: butterflyFly var(--duration) ease-in-out infinite alternate;
+            animation-delay: var(--delay);
+            opacity: 0.85;
+            filter: drop-shadow(0 0 8px var(--butterfly-glow));
+        }
+
+        .butterfly-wings {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            animation: butterflyFlutter 0.35s ease-in-out infinite alternate;
+        }
+
+        .wing {
+            position: absolute;
+            top: 4px;
+            width: 19px;
+            height: 22px;
+            background: var(--butterfly-color);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+        }
+
+        .wing-left {
+            left: 0;
+            border-radius: 80% 20% 70% 30%;
+            transform-origin: right center;
+        }
+
+        .wing-right {
+            right: 0;
+            border-radius: 20% 80% 30% 70%;
+            transform-origin: left center;
+        }
+
+        .butterfly-body {
+            position: absolute;
+            left: 17px;
+            top: 7px;
+            width: 4px;
+            height: 19px;
+            border-radius: 50%;
+            background: #fff3d4;
+            box-shadow: 0 0 7px white;
+            z-index: 2;
+        }
+
+        .butterfly-body::before,
+        .butterfly-body::after {
+            content: "";
+            position: absolute;
+            top: -4px;
+            width: 1px;
+            height: 8px;
+            background: white;
+        }
+
+        .butterfly-body::before {
+            left: 0;
+            transform: rotate(-30deg);
+        }
+
+        .butterfly-body::after {
+            right: 0;
+            transform: rotate(30deg);
+        }
+
+        @keyframes butterflyFlutter {
+            from { transform: scaleX(1); }
+            to { transform: scaleX(0.25); }
+        }
+
+        @keyframes butterflyFly {
+            0% { transform: translate(0, 0) rotate(-8deg); }
+            25% { transform: translate(45px, -35px) rotate(12deg); }
+            50% { transform: translate(90px, 15px) rotate(-5deg); }
+            75% { transform: translate(35px, 55px) rotate(10deg); }
+            100% { transform: translate(-25px, -20px) rotate(-12deg); }
+        }
+
+        /* FALLING MAGICAL PETALS AND LIGHT */
+
+        .magical-particles {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .falling-petal {
+            position: absolute;
+            top: -35px;
+            width: var(--petal-size);
+            height: calc(var(--petal-size) * 1.45);
+            border-radius: 80% 10% 80% 10%;
+            background: var(--petal-color);
+            box-shadow:
+                0 0 9px var(--petal-glow),
+                0 0 18px var(--petal-glow);
+            opacity: 0;
+            animation: petalFall var(--fall-duration) linear infinite;
+            animation-delay: var(--fall-delay);
+            will-change: transform, opacity;
+        }
+
+        .falling-light {
+            position: absolute;
+            top: -8px;
+            width: var(--light-size);
+            height: var(--light-size);
+            border-radius: 50%;
+            background: var(--light-color);
+            box-shadow:
+                0 0 7px var(--light-color),
+                0 0 16px var(--light-color);
+            opacity: 0;
+            animation: lightFall var(--fall-duration) linear infinite;
+            animation-delay: var(--fall-delay);
+            will-change: transform, opacity;
+        }
+
+        @keyframes petalFall {
+            0% {
+                transform: translate3d(0, -5vh, 0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.85; }
+            50% {
+                transform: translate3d(var(--fall-drift), 52vh, 0) rotate(240deg);
+                opacity: 0.75;
+            }
+            90% { opacity: 0.65; }
+            100% {
+                transform: translate3d(calc(var(--fall-drift) * -0.45), 110vh, 0) rotate(520deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes lightFall {
+            0% {
+                transform: translate3d(0, -5vh, 0);
+                opacity: 0;
+            }
+            15% { opacity: 0.9; }
+            50% {
+                transform: translate3d(var(--fall-drift), 52vh, 0);
+                opacity: 0.45;
+            }
+            85% { opacity: 0.9; }
+            100% {
+                transform: translate3d(calc(var(--fall-drift) * -0.5), 110vh, 0);
+                opacity: 0;
+            }
+        }
+
+        /* MAGICAL POND */
+
+        .magical-pond {
+            position: absolute;
+            right: 9%;
+            bottom: 11%;
+            width: min(34vw, 360px);
+            height: 150px;
+            z-index: 2;
+            border-radius: 50%;
+            overflow: hidden;
+            cursor: pointer;
+            background:
+                radial-gradient(ellipse at 50% 35%, rgba(142, 220, 190, 0.32), transparent 48%),
+                linear-gradient(180deg, #315f63 0%, #173f4a 48%, #102b3b 100%);
+            border: 2px solid rgba(170, 238, 213, 0.35);
+            box-shadow:
+                0 0 22px rgba(110, 238, 200, 0.22),
+                inset 0 0 25px rgba(150, 255, 220, 0.15),
+                0 0 55px rgba(80, 190, 170, 0.12);
+            transform: rotate(-3deg);
+        }
+
+        .magical-pond::before {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border-radius: 50%;
+            border: 1px solid rgba(205, 255, 230, 0.12);
+            pointer-events: none;
+        }
+
+        .pond-shimmer {
+            position: absolute;
+            width: 75px;
+            height: 3px;
+            border-radius: 50%;
+            background: rgba(210, 255, 239, 0.55);
+            filter: blur(2px);
+            animation: waterShimmer 5s ease-in-out infinite alternate;
+        }
+
+        .shimmer-one { top: 35%; left: 18%; }
+        .shimmer-two { top: 58%; left: 57%; animation-delay: -2s; }
+        .shimmer-three { top: 25%; left: 67%; animation-delay: -3.5s; }
+
+        .pond-ripple {
+            position: absolute;
+            width: 42px;
+            height: 15px;
+            border: 1px solid rgba(196, 255, 235, 0.55);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0.35);
+            opacity: 0;
+            pointer-events: none;
+            animation: pondRipple 3.8s ease-out forwards;
+        }
+
+        .pond-ripple.ambient {
+            animation: pondRipple 5.5s ease-out infinite;
+        }
+
+        .lily-pad {
+            position: absolute;
+            width: 53px;
+            height: 30px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at 35% 30%, #a6d98c, #4b9468 65%, #28634f);
+            border: 1px solid rgba(205, 255, 190, 0.35);
+            box-shadow: 0 0 12px rgba(130, 255, 170, 0.18);
+            transform: rotate(var(--pad-rotation));
+            animation: padDrift 6s ease-in-out infinite alternate;
+        }
+
+        .lily-pad::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 15px;
+            height: 15px;
+            background: #173f4a;
+            clip-path: polygon(0 0, 100% 0, 0 100%);
+        }
+
+        .water-lily {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            animation: lilyFloat 4s ease-in-out infinite alternate;
+            filter: drop-shadow(0 0 9px rgba(255, 190, 225, 0.6));
+        }
+
+        .water-lily .lily-petal {
+            position: absolute;
+            left: 15px;
+            top: 2px;
+            width: 11px;
+            height: 22px;
+            border-radius: 80% 80% 45% 45%;
+            background: linear-gradient(#fff0fa, #e9a9d1);
+            transform-origin: 50% 18px;
+        }
+
+        .water-lily .lily-petal:nth-child(2) { transform: rotate(60deg); }
+        .water-lily .lily-petal:nth-child(3) { transform: rotate(120deg); }
+        .water-lily .lily-petal:nth-child(4) { transform: rotate(180deg); }
+        .water-lily .lily-petal:nth-child(5) { transform: rotate(240deg); }
+        .water-lily .lily-petal:nth-child(6) { transform: rotate(300deg); }
+
+        .lily-center {
+            position: absolute;
+            top: 15px;
+            left: 16px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #fff2a8;
+            box-shadow: 0 0 12px #fff2a8;
+        }
+
+        @keyframes pondRipple {
+            0% {
+                transform: translate(-50%, -50%) scale(0.3);
+                opacity: 0;
+            }
+            15% { opacity: 0.65; }
+            100% {
+                transform: translate(-50%, -50%) scale(2.7);
+                opacity: 0;
+            }
+        }
+
+        @keyframes waterShimmer {
+            from {
+                opacity: 0.18;
+                transform: translateX(-8px) scaleX(0.7);
+            }
+            to {
+                opacity: 0.75;
+                transform: translateX(15px) scaleX(1.2);
+            }
+        }
+
+        @keyframes padDrift {
+            from { translate: -3px 0; }
+            to { translate: 5px -4px; }
+        }
+
+        @keyframes lilyFloat {
+            from { translate: 0 1px; }
+            to { translate: 0 -5px; }
+        }
+
+        /* MAGICAL WISHING STONE - NOW INSIDE THE POND */
+
+        .wishing-stone {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            margin-left: -40px;
+            margin-top: -55px;
+            width: 80px;
+            height: 110px;
+            z-index: 4;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: stoneFloat 4s ease-in-out infinite alternate;
+            filter: drop-shadow(0 0 15px rgba(175, 135, 255, 0.5));
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .stone-glow {
+            position: absolute;
+            width: 100px;
+            height: 65px;
+            bottom: 0;
+            border-radius: 50%;
+            background: radial-gradient(
+                ellipse,
+                rgba(174, 126, 255, 0.48),
+                rgba(112, 100, 255, 0.15) 50%,
+                transparent 75%
+            );
+            filter: blur(8px);
+            animation: stoneAura 3s ease-in-out infinite alternate;
+        }
+
+        .crystal {
+            position: relative;
+            width: 36px;
+            height: 68px;
+            background: linear-gradient(
+                125deg,
+                #f1e6ff 0%,
+                #b99aff 20%,
+                #7554c9 48%,
+                #b9a4ff 72%,
+                #55409d 100%
+            );
+            clip-path: polygon(
+                50% 0%,
+                88% 24%,
+                100% 72%,
+                50% 100%,
+                0% 72%,
+                12% 24%
+            );
+            box-shadow: 0 0 30px #b99aff;
+            filter: drop-shadow(0 0 12px rgba(194, 158, 255, 0.9));
+            transition: filter 0.4s ease, transform 0.4s ease;
+        }
+
+        .crystal::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                115deg,
+                transparent 35%,
+                rgba(255, 255, 255, 0.65) 48%,
+                transparent 58%
+            );
+            clip-path: polygon(50% 0%, 50% 100%, 12% 24%);
+        }
+
+        .crystal::after {
+            content: "";
+            position: absolute;
+            top: 12px;
+            left: 10px;
+            width: 5px;
+            height: 25px;
+            background: rgba(255, 255, 255, 0.65);
+            border-radius: 50%;
+            filter: blur(3px);
+        }
+
+        .wishing-stone:hover .crystal {
+            transform: scale(1.12);
+            filter: brightness(1.3) drop-shadow(0 0 22px #c6a6ff);
+        }
+
+        .stone-sparkle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #e7d9ff;
+            box-shadow: 0 0 10px 3px #b99aff;
+            animation: sparkleFloat 2.5s ease-in-out infinite alternate;
+        }
+
+        .stone-sparkle:nth-child(2) {
+            top: 18px;
+            left: 8px;
+        }
+
+        .stone-sparkle:nth-child(3) {
+            top: 35px;
+            right: 6px;
+            animation-delay: -1s;
+        }
+
+        .stone-sparkle:nth-child(4) {
+            bottom: 25px;
+            left: 10px;
+            animation-delay: -1.7s;
+        }
+
+        @keyframes stoneFloat {
+            from { transform: translateY(2px) rotate(-3deg); }
+            to { transform: translateY(-8px) rotate(3deg); }
+        }
+
+        @keyframes stoneAura {
+            from {
+                opacity: 0.45;
+                transform: scale(0.85);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        @keyframes sparkleFloat {
+            from {
+                opacity: 0.25;
+                transform: translateY(5px) scale(0.6);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(-7px) scale(1.3);
+            }
+        }
+
+        .wishing-stone:focus-visible {
+            outline: 2px solid #d8c1ff;
+            outline-offset: 4px;
+            border-radius: 50%;
+        }
+
+        /* FLOWER MESSAGE */
+
+        .message {
+            position: absolute;
+            left: 50%;
+            bottom: 13%;
+            transform: translate(-50%, 15px);
+            z-index: 7;
+            width: 85%;
+            max-width: 450px;
+            text-align: center;
+            color: #e7f8df;
+            font-size: 17px;
+            letter-spacing: 1px;
+            line-height: 1.7;
+            text-shadow: 0 0 15px #a8ffbb;
+            opacity: 0;
+            transition: opacity 0.7s ease, transform 0.7s ease;
+            pointer-events: none;
+        }
+
+        .message.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        .message.wish-message {
+            color: #eadfff;
+            text-shadow:
+                0 0 12px #c4a3ff,
+                0 0 25px #9e78ff;
+        }
+
+        .hint {
+            position: absolute;
+            bottom: 5%;
+            width: 100%;
+            text-align: center;
+            z-index: 5;
+            color: #c4d8c5;
+            font-size: 13px;
+            letter-spacing: 2px;
+            pointer-events: none;
+        }
+
+        .back {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            z-index: 10;
+            color: #d9e9da;
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 2px;
+            padding: 10px 15px;
+            border: 1px solid rgba(200, 255, 210, 0.25);
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .back:hover {
+            background: rgba(200, 255, 210, 0.12);
+        }
+
+        @keyframes sway {
+            from { rotate: -5deg; }
+            to { rotate: 5deg; }
+        }
+
+        @keyframes float {
+            from {
+                transform: translate(0, 0);
+                opacity: 0.3;
+            }
+            to {
+                transform: translate(25px, -35px);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .moon {
+                width: 55px;
+                height: 55px;
+                right: 10%;
+            }
+
+            .back {
+                top: 15px;
+                left: 15px;
+                font-size: 10px;
+            }
+
+            .flower {
+                transform: scale(0.8);
+                transform-origin: bottom center;
+            }
+
+            .butterfly {
+                transform: scale(0.8);
+            }
+
+            .magical-tree {
+                left: 2%;
+                transform: scale(0.75);
+                transform-origin: bottom left;
+            }
+
+            .magical-pond {
+                right: 3%;
+                bottom: 12%;
+                width: 48vw;
+                height: 105px;
+            }
+
+            .lily-pad {
+                transform: scale(0.8) rotate(var(--pad-rotation));
+            }
+
+            .water-lily {
+                transform: scale(0.75);
+            }
+
+            .wishing-stone {
+                width: 66px;
+                height: 90px;
+                margin-left: -33px;
+                margin-top: -45px;
+            }
+
+            .crystal {
+                width: 30px;
+                height: 57px;
+            }
+
+            .message {
+                bottom: 15%;
+                font-size: 14px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .butterfly,
+            .butterfly-wings,
+            .flower,
+            .firefly,
+            .tree-leaf,
+            .magical-tree {
+                animation-duration: 8s;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="garden">
+
+        <a class="back" href="/src/worlds/garden/garden.html">
+            ← BACK
+        </a>
+
+        <div class="moon"></div>
+
+        <header class="heading">
+            <h1>Ume's Little Garden</h1>
+            <p>A WORLD THAT COMES ALIVE</p>
+        </header>
+
+        <div class="ground"></div>
+
+        <!-- MAGICAL POND -->
+        <div class="magical-pond" id="magicalPond" aria-label="Magical pond">
+
+            <div class="pond-shimmer shimmer-one"></div>
+            <div class="pond-shimmer shimmer-two"></div>
+            <div class="pond-shimmer shimmer-three"></div>
+
+            <div class="pond-ripple ambient"
+                 style="left: 28%; top: 45%; animation-delay: -1.5s;">
+            </div>
+
+            <div class="pond-ripple ambient"
+                 style="left: 72%; top: 65%; animation-delay: -3.5s;">
+            </div>
+
+            <div class="lily-pad"
+                 style="left: 12%; top: 25%; --pad-rotation: -18deg;">
+            </div>
+
+            <div class="lily-pad"
+                 style="left: 62%; top: 62%; --pad-rotation: 22deg;">
+            </div>
+
+            <div class="lily-pad"
+                 style="left: 43%; top: 12%; --pad-rotation: -8deg;">
+            </div>
+
+            <div class="water-lily" style="left: 23%; top: 46%;">
+                <span class="lily-petal"></span>
+                <span class="lily-petal"></span>
+                <span class="lily-petal"></span>
+                <span class="lily-petal"></span>
+                <span class="lily-petal"></span>
+                <span class="lily-petal"></span>
+                <span class="lily-center"></span>
+            </div>
+
+            <div class="water-lily"
+                 style="left: 68%; top: 18%; animation-delay: -2s; transform: scale(0.8);">
+                <span class="lily-petal"></span>
+                <span class="lily-petal"></span>
+                <span class="lily-petal"></span>
+                <span class="lily-petal"></span>
+                <span class="lily-petal"></span>
+                <span class="lily-petal"></span>
+                <span class="lily-center"></span>
+            </div>
+
+            <!-- WISHING STONE IS NOW INSIDE THE POND -->
+            <div
+                class="wishing-stone"
+                id="wishingStone"
+                role="button"
+                tabindex="0"
+                aria-label="Make a wish"
+                title="Make a little wish"
+            >
+                <div class="stone-glow"></div>
+                <div class="crystal"></div>
+                <span class="stone-sparkle"></span>
+                <span class="stone-sparkle"></span>
+                <span class="stone-sparkle"></span>
+            </div>
+
+        </div>
+
+        <!-- MAGICAL TREE -->
+        <div class="magical-tree">
+            <div class="tree-trunk"></div>
+
+            <div class="tree-branch branch-one"></div>
+            <div class="tree-branch branch-two"></div>
+            <div class="tree-branch branch-three"></div>
+            <div class="tree-branch branch-four"></div>
+
+            <div class="tree-leaves" id="treeLeaves"></div>
+        </div>
+
+        <div class="flowers" id="flowers"></div>
+
+        <div id="fireflies"></div>
+
+        <div class="butterflies" id="butterflies"></div>
+
+        <div class="magical-particles"
+             id="magicalParticles"
+             aria-hidden="true">
+        </div>
+
+        <div class="message" id="flowerMessage"></div>
+
+        <div class="hint">
+            Touch a flower and discover its little secret.
+        </div>
+
+    </main>
+
+    <script>
+        const flowers = document.getElementById("flowers");
+        const fireflies = document.getElementById("fireflies");
+        const butterflies = document.getElementById("butterflies");
+        const treeLeaves = document.getElementById("treeLeaves");
+        const magicalParticles = document.getElementById("magicalParticles");
+        const message = document.getElementById("flowerMessage");
+
+        const flowerColors = [
+            ["#f3b8df", "rgba(255, 160, 220, 0.8)"],
+            ["#d8c1ff", "rgba(190, 140, 255, 0.8)"],
+            ["#fff0ae", "rgba(255, 230, 130, 0.8)"],
+            ["#b7f2d0", "rgba(130, 255, 190, 0.8)"]
+        ];
+
+        const flowerMessages = [
+            "Somewhere, a little flower blooms just for you.",
+            "Even the stars seem brighter in your presence.",
+            "Some beautiful things need no explanation.",
+            "The world feels a little softer with you in it.",
+            "A little reminder that you are one of a kind.",
+            "If kindness were a flower, you would be a whole garden.",
+            "Somewhere between magic and reality, there is you."
+        ];
+
+        /* CREATE FLOWERS */
+
+        for (let i = 0; i < 24; i++) {
+            const flower = document.createElement("div");
+            flower.className = "flower";
+
+            const left = 4 + Math.random() * 92;
+            const scale = 0.6 + Math.random() * 0.8;
+
+            const color = flowerColors[
+                Math.floor(Math.random() * flowerColors.length)
+            ];
+
+            flower.style.left = left + "%";
+            flower.style.transform = `scale(${scale})`;
+            flower.style.animationDelay = Math.random() * 3 + "s";
+
+            flower.style.setProperty("--flower-color", color[0]);
+            flower.style.setProperty("--flower-glow", color[1]);
+
+            flower.innerHTML = `
+                <div class="stem"></div>
+                <div class="petals">
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="center"></div>
+                </div>
+            `;
+
+            flower.addEventListener("click", () => {
+                flower.classList.add("bloomed");
+
+                const randomMessage = flowerMessages[
+                    Math.floor(Math.random() * flowerMessages.length)
+                ];
+
+                message.classList.remove("wish-message");
+                message.textContent = randomMessage;
+                message.classList.add("show");
+
+                clearTimeout(message.hideTimer);
+
+                message.hideTimer = setTimeout(() => {
+                    message.classList.remove("show");
+                }, 3500);
+            });
+
+            flowers.appendChild(flower);
+        }
+
+        /* CREATE FIREFLIES */
+
+        for (let i = 0; i < 35; i++) {
+            const firefly = document.createElement("div");
+            firefly.className = "firefly";
+
+            firefly.style.left = Math.random() * 100 + "%";
+            firefly.style.top = (20 + Math.random() * 65) + "%";
+
+            firefly.style.animationDuration =
+                (3 + Math.random() * 5) + "s";
+
+            firefly.style.animationDelay =
+                Math.random() * 4 + "s";
+
+            fireflies.appendChild(firefly);
+        }
+
+        /* CREATE BUTTERFLIES */
+
+        const butterflyColors = [
+            ["#e8a8ff", "rgba(220, 150, 255, 0.8)"],
+            ["#a8eaff", "rgba(130, 210, 255, 0.8)"],
+            ["#ffd6a5", "rgba(255, 190, 130, 0.8)"],
+            ["#ffc5df", "rgba(255, 150, 200, 0.8)"]
+        ];
+
+        for (let i = 0; i < 7; i++) {
+            const butterfly = document.createElement("div");
+            butterfly.className = "butterfly";
+
+            const color = butterflyColors[
+                Math.floor(Math.random() * butterflyColors.length)
+            ];
+
+            butterfly.style.left = (5 + Math.random() * 85) + "%";
+            butterfly.style.top = (20 + Math.random() * 55) + "%";
+
+            butterfly.style.setProperty("--butterfly-color", color[0]);
+            butterfly.style.setProperty("--butterfly-glow", color[1]);
+
+            butterfly.style.setProperty(
+                "--duration",
+                (9 + Math.random() * 9) + "s"
+            );
+
+            butterfly.style.setProperty(
+                "--delay",
+                (-Math.random() * 10) + "s"
+            );
+
+            butterfly.innerHTML = `
+                <div class="butterfly-wings">
+                    <div class="wing wing-left"></div>
+                    <div class="wing wing-right"></div>
+                    <div class="butterfly-body"></div>
+                </div>
+            `;
+
+            butterflies.appendChild(butterfly);
+        }
+
+        /* CREATE GLOWING TREE LEAVES */
+
+        const leafColors = [
+            ["#a8f5b0", "rgba(100, 255, 140, 0.7)"],
+            ["#d4ffad", "rgba(190, 255, 130, 0.7)"],
+            ["#b8eaff", "rgba(120, 210, 255, 0.7)"],
+            ["#d8c1ff", "rgba(190, 140, 255, 0.7)"]
+        ];
+
+        for (let i = 0; i < 38; i++) {
+            const leaf = document.createElement("div");
+            leaf.className = "tree-leaf";
+
+            const color = leafColors[
+                Math.floor(Math.random() * leafColors.length)
+            ];
+
+            leaf.style.left = (20 + Math.random() * 170) + "px";
+            leaf.style.top = (15 + Math.random() * 145) + "px";
+
+            leaf.style.setProperty("--leaf-color", color[0]);
+            leaf.style.setProperty("--leaf-glow", color[1]);
+
+            leaf.style.setProperty(
+                "--leaf-rotation",
+                Math.random() * 360 + "deg"
+            );
+
+            leaf.style.setProperty(
+                "--leaf-speed",
+                (2 + Math.random() * 4) + "s"
+            );
+
+            leaf.style.setProperty(
+                "--leaf-delay",
+                Math.random() * 4 + "s"
+            );
+
+            treeLeaves.appendChild(leaf);
+        }
+
+        /* CREATE FALLING MAGICAL PETALS */
+
+        const fallingPetalColors = [
+            ["#f7c6e8", "rgba(255, 160, 220, 0.75)"],
+            ["#d9c8ff", "rgba(190, 150, 255, 0.75)"],
+            ["#fff0bd", "rgba(255, 230, 150, 0.75)"],
+            ["#c4f3dc", "rgba(140, 255, 190, 0.75)"]
+        ];
+
+        for (let i = 0; i < 22; i++) {
+            const petal = document.createElement("div");
+            petal.className = "falling-petal";
+
+            const color = fallingPetalColors[
+                Math.floor(Math.random() * fallingPetalColors.length)
+            ];
+
+            petal.style.left = Math.random() * 100 + "%";
+
+            petal.style.setProperty("--petal-color", color[0]);
+            petal.style.setProperty("--petal-glow", color[1]);
+            petal.style.setProperty("--petal-size", (6 + Math.random() * 7) + "px");
+            petal.style.setProperty("--fall-duration", (12 + Math.random() * 13) + "s");
+            petal.style.setProperty("--fall-delay", (-Math.random() * 25) + "s");
+            petal.style.setProperty("--fall-drift", (-70 + Math.random() * 140) + "px");
+
+            magicalParticles.appendChild(petal);
+        }
+
+        /* CREATE TINY FALLING LIGHTS */
+
+        const fallingLightColors = [
+            "#d9ffbd",
+            "#fff0bd",
+            "#c9eaff",
+            "#e8d5ff"
+        ];
+
+        for (let i = 0; i < 30; i++) {
+            const light = document.createElement("div");
+            light.className = "falling-light";
+
+            light.style.left = Math.random() * 100 + "%";
+
+            light.style.setProperty(
+                "--light-color",
+                fallingLightColors[
+                    Math.floor(Math.random() * fallingLightColors.length)
+                ]
+            );
+
+            light.style.setProperty("--light-size", (2 + Math.random() * 3) + "px");
+            light.style.setProperty("--fall-duration", (10 + Math.random() * 14) + "s");
+            light.style.setProperty("--fall-delay", (-Math.random() * 24) + "s");
+            light.style.setProperty("--fall-drift", (-55 + Math.random() * 110) + "px");
+
+            magicalParticles.appendChild(light);
+        }
+
+        /* MAGICAL POND INTERACTION */
+
+        const magicalPond = document.getElementById("magicalPond");
+
+        magicalPond.addEventListener("click", (event) => {
+            const pondBounds = magicalPond.getBoundingClientRect();
+            const ripple = document.createElement("div");
+
+            ripple.className = "pond-ripple";
+
+            ripple.style.left =
+                (event.clientX - pondBounds.left) + "px";
+
+            ripple.style.top =
+                (event.clientY - pondBounds.top) + "px";
+
+            magicalPond.appendChild(ripple);
+
+            ripple.addEventListener("animationend", () => {
+                ripple.remove();
+            }, { once: true });
+        });
+
+        /* WISHING STONE INTERACTION */
+
+        const wishingStone = document.getElementById("wishingStone");
+
+        const wishingMessages = [
+            "May every beautiful dream in your heart find its way to you.",
+            "If the universe could grant one wish, may it be your happiness.",
+            "May you always find light, even on your darkest days.",
+            "Some wishes are too beautiful for words. Keep yours close.",
+            "May life surprise you with the kind of happiness you deserve.",
+            "Never forget how special your little place in this universe is.",
+            "May every tomorrow bring you a reason to smile.",
+            "The universe is vast, but there is only one you.",
+            "May your heart always find peace, warmth, and wonder.",
+            "Somewhere among all these stars, a little wish is shining for you."
+        ];
+
+        let previousWishIndex = -1;
+
+        function makeAWish() {
+            let randomIndex;
+
+            do {
+                randomIndex = Math.floor(
+                    Math.random() * wishingMessages.length
+                );
+            } while (
+                randomIndex === previousWishIndex &&
+                wishingMessages.length > 1
+            );
+
+            previousWishIndex = randomIndex;
+
+            message.textContent = wishingMessages[randomIndex];
+            message.classList.remove("wish-message");
+
+            void message.offsetWidth;
+
+            message.classList.add("wish-message", "show");
+
+            clearTimeout(message.hideTimer);
+
+            message.hideTimer = setTimeout(() => {
+                message.classList.remove("show", "wish-message");
+            }, 5000);
+
+            wishingStone.style.filter =
+                "drop-shadow(0 0 30px rgba(205, 170, 255, 1))";
+
+            setTimeout(() => {
+                wishingStone.style.filter = "";
+            }, 900);
+
+            /* CREATE A LITTLE BURST OF MAGICAL SPARKLES */
+
+            const stoneBounds = wishingStone.getBoundingClientRect();
+
+            for (let i = 0; i < 12; i++) {
+                const sparkle = document.createElement("div");
+
+                sparkle.style.position = "fixed";
+                sparkle.style.left =
+                    (stoneBounds.left + stoneBounds.width / 2) + "px";
+                sparkle.style.top =
+                    (stoneBounds.top + stoneBounds.height / 2) + "px";
+                sparkle.style.width = (3 + Math.random() * 4) + "px";
+                sparkle.style.height = sparkle.style.width;
+                sparkle.style.borderRadius = "50%";
+                sparkle.style.background =
+                    ["#e8d5ff", "#c5a6ff", "#ffffff", "#a8eaff"][
+                        Math.floor(Math.random() * 4)
+                    ];
+                sparkle.style.boxShadow = "0 0 12px 3px #b99aff";
+                sparkle.style.pointerEvents = "none";
+                sparkle.style.zIndex = "20";
+
+                document.body.appendChild(sparkle);
+
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 35 + Math.random() * 65;
+
+                const moveX = Math.cos(angle) * distance;
+                const moveY = Math.sin(angle) * distance;
+
+                sparkle.animate(
+                    [
+                        {
+                            transform: "translate(0, 0) scale(1)",
+                            opacity: 1
+                        },
+                        {
+                            transform: `translate(${moveX}px, ${moveY}px) scale(0)`,
+                            opacity: 0
+                        }
+                    ],
+                    {
+                        duration: 1000 + Math.random() * 500,
+                        easing: "ease-out"
+                    }
+                );
+
+                setTimeout(() => sparkle.remove(), 1600);
+            }
+        }
+
+        wishingStone.addEventListener("click", makeAWish);
+
+        wishingStone.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                makeAWish();
+            }
+        });
+
+        /* FIREFLY CURSOR INTERACTION */
+
+        document.addEventListener("mousemove", (event) => {
+            const fireflyElements =
+                document.querySelectorAll(".firefly");
+
+            fireflyElements.forEach((firefly, index) => {
+                if (index % 5 === 0) {
+                    const rect = firefly.getBoundingClientRect();
+
+                    const dx = event.clientX - rect.left;
+                    const dy = event.clientY - rect.top;
+
+                    if (Math.hypot(dx, dy) < 150) {
+                        firefly.style.transform =
+                            `translate(${dx * 0.08}px, ${dy * 0.08}px)`;
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

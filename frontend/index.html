@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080817">
+
+    <title>The Universe of Ume</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="entrance">
+
+        <canvas id="starfield"></canvas>
+
+        <div class="ambient-glow"></div>
+
+        <!-- Welcome screen -->
+        <div class="content" id="welcomeScreen">
+
+            <p class="eyebrow">A LITTLE UNIVERSE, CREATED FOR YOU</p>
+
+            <div class="orb">
+                <div class="orb-core"></div>
+                <div class="orb-ring ring-one"></div>
+                <div class="orb-ring ring-two"></div>
+            </div>
+
+            <h1>
+                The Universe
+                <span>of Ume</span>
+            </h1>
+
+            <p class="description">
+                Ume, somewhere between a thousand stars
+                and endless possibilities, a little universe
+                is waiting just for you.
+            </p>
+
+            <button id="enterButton" class="enter-button">
+                <span>Begin Your Journey</span>
+                <span class="arrow">↗</span>
+            </button>
+
+            <p id="surpriseMessage" class="surprise-message">
+                Every universe begins with a single step.
+            </p>
+
+        </div>
+
+        <!-- First-time visitor guide -->
+        <section id="guideScreen" class="guide-screen" hidden>
+
+            <div class="guide-card">
+
+                <p class="eyebrow">A LITTLE GUIDE FOR YOU</p>
+
+                <div class="guide-symbol" id="guideSymbol">✦</div>
+
+                <p class="guide-counter" id="guideCounter">
+                    YOUR JOURNEY · 01 / 07
+                </p>
+
+                <h2 id="guideTitle">Welcome to Your Universe, Ume</h2>
+
+                <p id="guideDescription">
+                    Seven little discoveries are waiting for you.
+                    Take your time and explore every corner.
+                </p>
+
+                <div class="guide-progress" id="guideProgress"></div>
+
+                <div class="guide-navigation">
+
+                    <button id="guideBack" class="guide-secondary" disabled>
+                        Back
+                    </button>
+
+                    <button id="guideNext" class="enter-button">
+                        <span>Next</span>
+                        <span class="arrow">→</span>
+                    </button>
+
+                    <button id="guideSkip" class="guide-skip">
+                        Skip guide
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <div class="bottom-note">
+            <span>MADE WITH WONDER</span>
+            <span>✦</span>
+            <span>JUST FOR Ume</span>
+        </div>
+
+    </main>
+
+    <script type="module" src="/src/js/main.js"></script>
+
+</body>
+</html>

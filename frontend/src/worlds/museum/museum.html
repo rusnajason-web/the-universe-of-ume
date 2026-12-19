@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080817">
+
+    <title>The Museum of Ume | A Collection of Wonders</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/src/css/museum.css">
+</head>
+
+<body>
+
+    <main class="museum">
+
+        <!-- Background -->
+        <div class="museum-background"></div>
+        <div class="museum-stars" id="museumStars"></div>
+
+        <!-- Navigation -->
+        <header class="museum-header">
+
+            <a href="/universe.html" class="back-link">
+                <span>←</span> BACK TO THE UNIVERSE
+            </a>
+
+            <div class="museum-brand">
+                A WORLD OF LITTLE WONDERS
+            </div>
+
+        </header>
+
+        <!-- Main Introduction -->
+        <section class="museum-intro">
+
+            <p class="museum-eyebrow">
+                A PLACE BEYOND WORDS
+            </p>
+
+            <h1>
+                The Museum
+                <span>of Ume</span>
+            </h1>
+
+            <div class="museum-divider">
+                <span></span>
+                ✦
+                <span></span>
+            </div>
+
+            <p class="museum-description">
+                Some things are too beautiful to be kept in words.
+                So I created a little place where every little
+                wonder deserves its own space.
+            </p>
+
+            <p class="museum-subtitle">
+                A COLLECTION OF LITTLE WONDERS
+            </p>
+
+            <button class="museum-enter" id="enterMuseum">
+                <span>ENTER THE MUSEUM</span>
+                <span class="button-arrow">→</span>
+            </button>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="museum-footer">
+            <span>CURATED WITH WONDER</span>
+            <span>✦</span>
+            <span>MADE FOR Ume</span>
+        </footer>
+
+    </main>
+
+    <script>
+        const enterButton = document.getElementById('enterMuseum');
+
+        // Open the exhibition gallery when clicked
+        enterButton.addEventListener('click', () => {
+
+            enterButton.querySelector('span').textContent =
+                'THE JOURNEY BEGINS...';
+
+            enterButton.style.opacity = '0.7';
+
+            window.location.href =
+                '/src/worlds/museum/gallery.html';
+
+        });
+
+        // Create background stars
+        const starsContainer = document.getElementById('museumStars');
+
+        for (let i = 0; i < 100; i++) {
+
+            const star = document.createElement('span');
+
+            star.className = 'museum-star';
+
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 5 + 's';
+
+            starsContainer.appendChild(star);
+        }
+    </script>
+
+</body>
+</html>

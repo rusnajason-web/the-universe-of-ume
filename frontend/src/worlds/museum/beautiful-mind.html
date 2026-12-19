@@ -1,0 +1,444 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090b20">
+
+    <title>A Beautiful Mind | The Museum of Ume</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #080817;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .mind-world {
+            position: relative;
+            min-height: 100vh;
+            padding-bottom: 50px;
+            overflow: hidden;
+
+            background:
+                radial-gradient(ellipse at 50% 35%, #1d2450 0%, #11132c 45%, #080817 100%);
+        }
+
+        .ambient-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            top: 5%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: radial-gradient(circle, rgba(125, 144, 255, 0.16), transparent 70%);
+            pointer-events: none;
+        }
+
+        .stars {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            border-radius: 50%;
+            background: #dce5ff;
+            box-shadow: 0 0 12px #aabaff;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        .page-header {
+            position: relative;
+            z-index: 3;
+            padding: 32px 55px;
+        }
+
+        .back-link {
+            color: #b8c4ed;
+            text-decoration: none;
+            font-size: 9px;
+            letter-spacing: 2px;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+
+        .introduction {
+            position: relative;
+            z-index: 2;
+            width: 90%;
+            max-width: 850px;
+            margin: 65px auto 55px;
+            text-align: center;
+            animation: appear 1.5s ease forwards;
+        }
+
+        .eyebrow {
+            color: #aebcff;
+            font-size: 9px;
+            letter-spacing: 5px;
+            margin-bottom: 23px;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(52px, 8vw, 90px);
+            font-weight: 300;
+            line-height: 1;
+            color: #f0f2ff;
+            text-shadow: 0 0 35px rgba(146, 163, 255, 0.2);
+        }
+
+        h1 span {
+            display: block;
+            margin-top: 10px;
+            font-style: italic;
+            color: #b5c2ff;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px auto;
+            color: #c6d0ff;
+        }
+
+        .divider span {
+            width: 55px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #9caeff);
+        }
+
+        .intro-description {
+            max-width: 500px;
+            margin: auto;
+            color: #b1b8d4;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 23px;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .thought-heading {
+            position: relative;
+            z-index: 2;
+            margin: 70px auto 30px;
+            text-align: center;
+            color: #9eacd9;
+            font-size: 8px;
+            letter-spacing: 4px;
+        }
+
+        .thought-grid {
+            position: relative;
+            z-index: 2;
+            width: 88%;
+            max-width: 1050px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .thought-card {
+            min-height: 260px;
+            padding: 32px 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+
+            background: linear-gradient(145deg, rgba(116, 135, 230, 0.14), rgba(30, 35, 76, 0.3));
+            border: 1px solid rgba(165, 181, 255, 0.25);
+            cursor: pointer;
+
+            transition: transform 0.4s ease, border-color 0.4s ease, background 0.4s ease;
+        }
+
+        .thought-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(190, 204, 255, 0.8);
+            background: rgba(116, 135, 230, 0.2);
+        }
+
+        .thought-symbol {
+            color: #c0cbff;
+            font-size: 40px;
+            margin-bottom: 22px;
+            text-shadow: 0 0 25px rgba(159, 177, 255, 0.6);
+        }
+
+        .thought-card h2 {
+            color: #edf0ff;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 29px;
+            font-weight: 400;
+            margin-bottom: 12px;
+        }
+
+        .thought-card p {
+            color: #aeb6d6;
+            font-size: 10px;
+            line-height: 1.9;
+        }
+
+        .thought-hint {
+            margin-top: 20px;
+            color: #b9c6ff;
+            font-size: 8px;
+            letter-spacing: 2px;
+        }
+
+        .thought-message {
+            display: none;
+            margin-top: 20px;
+            padding-top: 17px;
+            border-top: 1px solid rgba(180, 195, 255, 0.2);
+            color: #d5dcff;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 19px;
+            line-height: 1.6;
+        }
+
+        .thought-card.active .thought-message {
+            display: block;
+            animation: appear 0.6s ease;
+        }
+
+        .thought-card.active .thought-hint {
+            display: none;
+        }
+
+        .footer {
+            position: relative;
+            z-index: 2;
+            margin-top: 85px;
+            padding: 20px;
+            text-align: center;
+            color: #7883ad;
+            font-size: 8px;
+            letter-spacing: 3px;
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.2;
+                transform: scale(0.7);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.4);
+            }
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 750px) {
+            .thought-grid {
+                grid-template-columns: 1fr;
+                max-width: 430px;
+            }
+
+            .thought-card {
+                min-height: 230px;
+            }
+
+            .introduction {
+                margin-top: 55px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .page-header {
+                padding: 23px 18px;
+            }
+
+            .intro-description {
+                font-size: 20px;
+            }
+
+            .thought-heading {
+                font-size: 7px;
+                letter-spacing: 2px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="mind-world">
+
+        <div class="ambient-glow"></div>
+        <div class="stars" id="stars"></div>
+
+        <header class="page-header">
+            <a href="/src/worlds/museum/gallery.html" class="back-link">
+                ← BACK TO THE MUSEUM
+            </a>
+        </header>
+
+        <section class="introduction">
+
+            <p class="eyebrow">EXHIBITION NO. 02</p>
+
+            <h1>
+                A Beautiful
+                <span>Mind</span>
+            </h1>
+
+            <div class="divider">
+                <span></span>
+                ✦
+                <span></span>
+            </div>
+
+            <p class="intro-description">
+                Somewhere behind every thought,
+                there is a world of its own.
+
+                A world filled with dreams,
+                questions, imagination and possibilities.
+            </p>
+
+        </section>
+
+        <p class="thought-heading">
+            THREE LITTLE WINDOWS INTO A WORLD OF THOUGHTS
+        </p>
+
+        <section class="thought-grid">
+
+            <article class="thought-card">
+
+                <div class="thought-symbol">☾</div>
+
+                <h2>Dreams</h2>
+
+                <p>
+                    The beautiful things that begin
+                    quietly inside the mind.
+                </p>
+
+                <span class="thought-hint">EXPLORE THIS THOUGHT +</span>
+
+                <div class="thought-message">
+                    Every dream begins as a little
+                    possibility. Never stop imagining
+                    what your world could become.
+                </div>
+
+            </article>
+
+            <article class="thought-card">
+
+                <div class="thought-symbol">✧</div>
+
+                <h2>Curiosity</h2>
+
+                <p>
+                    The questions that make
+                    the world more interesting.
+                </p>
+
+                <span class="thought-hint">EXPLORE THIS THOUGHT +</span>
+
+                <div class="thought-message">
+                    There is something beautiful
+                    about a mind that never stops
+                    asking, learning and discovering.
+                </div>
+
+            </article>
+
+            <article class="thought-card">
+
+                <div class="thought-symbol">∞</div>
+
+                <h2>Imagination</h2>
+
+                <p>
+                    Where ordinary thoughts
+                    become extraordinary worlds.
+                </p>
+
+                <span class="thought-hint">EXPLORE THIS THOUGHT +</span>
+
+                <div class="thought-message">
+                    Imagination has no boundaries.
+                    It can turn a single thought
+                    into an entire universe.
+                </div>
+
+            </article>
+
+        </section>
+
+        <footer class="footer">
+            SOME WORLDS EXIST ONLY IN THE MIND ✦
+        </footer>
+
+    </main>
+
+    <script>
+        // Create background stars
+        const starsContainer = document.getElementById('stars');
+
+        for (let i = 0; i < 140; i++) {
+            const star = document.createElement('span');
+
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 5 + 's';
+
+            starsContainer.appendChild(star);
+        }
+
+        // Make the thought cards interactive
+        const thoughtCards = document.querySelectorAll('.thought-card');
+
+        thoughtCards.forEach(card => {
+            card.addEventListener('click', () => {
+                card.classList.toggle('active');
+            });
+        });
+    </script>
+
+</body>
+</html>

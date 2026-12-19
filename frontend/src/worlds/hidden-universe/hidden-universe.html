@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Memories Beyond the Stars</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow: hidden;
+            color: white;
+            font-family: Georgia, serif;
+            background:
+                radial-gradient(ellipse at 50% 100%, #30204c 0%, transparent 55%),
+                radial-gradient(ellipse at 15% 20%, #17234b 0%, transparent 45%),
+                #050711;
+        }
+
+        .stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                radial-gradient(1px 1px at 10% 20%, white 99%, transparent),
+                radial-gradient(2px 2px at 80% 30%, #cbbaff 99%, transparent),
+                radial-gradient(1px 1px at 40% 70%, white 99%, transparent),
+                radial-gradient(2px 2px at 65% 85%, #a8c8ff 99%, transparent),
+                radial-gradient(1px 1px at 90% 75%, white 99%, transparent);
+            background-size: 230px 230px;
+            opacity: .7;
+            animation: starMove 35s linear infinite;
+        }
+
+        @keyframes starMove {
+            to { transform: translateY(-230px); }
+        }
+
+        .back {
+            position: absolute;
+            top: 28px;
+            left: 28px;
+            color: #d9d0ff;
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 2px;
+            z-index: 5;
+        }
+
+        .back:hover {
+            color: white;
+        }
+
+        header {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 100px 20px 20px;
+        }
+
+        .eyebrow {
+            color: #c5a8ff;
+            font-size: 11px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-size: clamp(30px, 5vw, 58px);
+            font-weight: normal;
+            letter-spacing: 2px;
+            text-shadow: 0 0 30px #b58cff;
+        }
+
+        .subtitle {
+            color: #b9b2d3;
+            font-size: 15px;
+            margin-top: 18px;
+            line-height: 1.8;
+        }
+
+        .universe {
+            position: relative;
+            height: 55vh;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .memory {
+            position: absolute;
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            border: 1px solid rgba(218, 194, 255, .65);
+            background:
+                radial-gradient(circle at 35% 30%,
+                rgba(255,255,255,.9),
+                rgba(192,150,255,.35) 18%,
+                rgba(89,69,145,.3) 48%,
+                rgba(20,20,48,.8) 75%);
+            box-shadow:
+                0 0 20px rgba(185,145,255,.5),
+                inset 0 0 25px rgba(255,255,255,.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            color: white;
+            font-size: 12px;
+            letter-spacing: 1px;
+            padding: 12px;
+            transition: .4s ease;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .memory:hover {
+            transform: scale(1.18);
+            box-shadow: 0 0 45px #c6a2ff;
+        }
+
+        .memory:nth-child(1) {
+            top: 15%;
+            left: 12%;
+        }
+
+        .memory:nth-child(2) {
+            top: 48%;
+            left: 32%;
+            animation-delay: -2s;
+        }
+
+        .memory:nth-child(3) {
+            top: 10%;
+            right: 30%;
+            animation-delay: -1s;
+        }
+
+        .memory:nth-child(4) {
+            top: 45%;
+            right: 12%;
+            animation-delay: -3s;
+        }
+
+        @keyframes float {
+            0%, 100% { margin-top: 0; }
+            50% { margin-top: -18px; }
+        }
+
+        .message {
+            position: fixed;
+            z-index: 10;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            background: rgba(3, 4, 15, .82);
+            backdrop-filter: blur(10px);
+        }
+
+        .message.show {
+            display: flex;
+        }
+
+        .message-card {
+            width: min(440px, 100%);
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 40px 30px;
+            text-align: center;
+            border: 1px solid rgba(209, 177, 255, .5);
+            border-radius: 20px;
+            background: linear-gradient(145deg, #211a3c, #0c1022);
+            box-shadow: 0 0 60px rgba(162, 117, 255, .25);
+        }
+
+        .message-card h2 {
+            font-weight: normal;
+            color: #e2caff;
+            margin-bottom: 20px;
+        }
+
+        .message-card p {
+            color: #d0c9e4;
+            line-height: 1.9;
+            font-size: 16px;
+        }
+
+        .memory-photo {
+            display: none;
+            width: 170px;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid rgba(220, 190, 255, .8);
+            box-shadow:
+                0 0 20px rgba(190, 145, 255, .7),
+                0 0 50px rgba(150, 110, 255, .35);
+            margin: 0 auto 22px;
+        }
+
+        .memory-photo.show {
+            display: block;
+            animation: photoReveal 1.2s ease both;
+        }
+
+        @keyframes photoReveal {
+            from {
+                opacity: 0;
+                transform: scale(.75);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .close {
+            margin-top: 28px;
+            padding: 11px 25px;
+            border: 1px solid #c7a7ff;
+            border-radius: 30px;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            background: rgba(195, 155, 255, .2);
+        }
+
+        footer {
+            position: absolute;
+            bottom: 25px;
+            width: 100%;
+            text-align: center;
+            color: #9389b3;
+            font-size: 11px;
+            letter-spacing: 3px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding-top: 105px;
+            }
+
+            .subtitle {
+                font-size: 13px;
+            }
+
+            .universe {
+                height: 53vh;
+            }
+
+            .memory {
+                width: 88px;
+                height: 88px;
+                font-size: 10px;
+            }
+
+            .memory:nth-child(1) { left: 8%; top: 10%; }
+            .memory:nth-child(2) { left: 10%; top: 53%; }
+            .memory:nth-child(3) { right: 8%; top: 12%; }
+            .memory:nth-child(4) { right: 8%; top: 55%; }
+
+            .memory-photo {
+                width: 145px;
+                height: 145px;
+            }
+
+            .message-card {
+                padding: 30px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="stars"></div>
+
+    <a class="back" href="/universe.html">← BACK TO THE GALAXY</a>
+
+    <header>
+        <div class="eyebrow">A hidden place in the universe</div>
+        <h1>The Memories Beyond the Stars</h1>
+        <p class="subtitle">
+            Some things are too beautiful to be kept in ordinary places.<br>
+            Explore the little lights and discover what they hold.
+        </p>
+    </header>
+
+    <main class="universe">
+        <div class="memory" data-title="A Little Wonder"
+             data-message="Even the smallest moments can become beautiful memories.">
+            ✦ A LITTLE WONDER
+        </div>
+
+        <div class="memory" data-title="The Quiet Moments"
+             data-message="Not every beautiful thing needs words. Sometimes, a quiet moment says everything.">
+            ✧ QUIET MOMENTS
+        </div>
+
+        <div class="memory" data-title="A Distant Star"
+             data-message="Some people make the world feel a little less ordinary, simply by being in it.">
+            ✦ A DISTANT STAR
+        </div>
+
+        <div class="memory" data-title="Beyond Imagination"
+             data-message="There are beautiful things in this universe that words could never fully describe.">
+            ✧ BEYOND WORDS
+        </div>
+    </main>
+
+    <div class="message" id="message">
+        <div class="message-card">
+            <h2 id="messageTitle"></h2>
+
+            <img
+                src="/ume-photo-3.jpeg"
+                alt="A special portrait of Ume"
+                class="memory-photo"
+                id="memoryPhoto"
+            >
+
+            <p id="messageText"></p>
+
+            <button class="close" id="closeMessage">
+                Return to the stars
+            </button>
+        </div>
+    </div>
+
+    <footer>MADE OF STARS · MADE WITH CARE</footer>
+
+    <script>
+        const memories = document.querySelectorAll('.memory');
+        const message = document.getElementById('message');
+        const messageTitle = document.getElementById('messageTitle');
+        const messageText = document.getElementById('messageText');
+        const memoryPhoto = document.getElementById('memoryPhoto');
+        const closeMessage = document.getElementById('closeMessage');
+
+        memories.forEach(memory => {
+            memory.addEventListener('click', () => {
+                messageTitle.textContent = memory.dataset.title;
+                messageText.textContent = memory.dataset.message;
+
+                if (memory.dataset.title === 'Beyond Imagination') {
+                    memoryPhoto.classList.add('show');
+                } else {
+                    memoryPhoto.classList.remove('show');
+                }
+
+                message.classList.add('show');
+            });
+        });
+
+        closeMessage.addEventListener('click', () => {
+            message.classList.remove('show');
+        });
+
+        message.addEventListener('click', event => {
+            if (event.target === message) {
+                message.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>

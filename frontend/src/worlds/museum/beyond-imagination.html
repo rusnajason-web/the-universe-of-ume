@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080817">
+
+    <title>Beyond Imagination | Museum of Ume</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #080817;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .world {
+            position: relative;
+            min-height: 100vh;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 50% 45%, #30203f 0%, #120e21 50%, #050510 100%);
+        }
+
+        .glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: radial-gradient(circle, rgba(186, 132, 238, 0.15), transparent 70%);
+            pointer-events: none;
+        }
+
+        .stars {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            border-radius: 50%;
+            background: #f0dcff;
+            box-shadow: 0 0 12px #d3a4ff;
+            animation: twinkle 3s infinite ease-in-out;
+        }
+
+        .header {
+            position: relative;
+            z-index: 2;
+            padding: 32px 55px;
+        }
+
+        .back-link {
+            color: #c5b1df;
+            text-decoration: none;
+            font-size: 9px;
+            letter-spacing: 2px;
+        }
+
+        .back-link:hover {
+            color: #ffffff;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            width: 90%;
+            max-width: 850px;
+            margin: 65px auto;
+            text-align: center;
+            animation: appear 1.5s ease forwards;
+        }
+
+        .eyebrow {
+            color: #d0a9ee;
+            font-size: 9px;
+            letter-spacing: 5px;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(55px, 9vw, 105px);
+            font-weight: 300;
+            line-height: 1;
+            color: #f7edff;
+        }
+
+        h1 span {
+            display: block;
+            color: #d3a9ef;
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        .divider {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin: 35px auto;
+            color: #e0c1ff;
+        }
+
+        .divider span {
+            width: 55px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #b58bdc);
+        }
+
+        .intro {
+            max-width: 530px;
+            margin: auto;
+            color: #b9abc9;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 25px;
+            line-height: 1.8;
+        }
+
+        .discovery-area {
+            margin-top: 55px;
+        }
+
+        .discovery-label {
+            color: #9e8aad;
+            font-size: 8px;
+            letter-spacing: 4px;
+            margin-bottom: 25px;
+        }
+
+        .discovery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .discovery {
+            min-height: 170px;
+            padding: 25px 15px;
+            border: 1px solid rgba(205, 169, 239, 0.22);
+            background: rgba(165, 111, 210, 0.07);
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .discovery:hover {
+            transform: translateY(-7px);
+            border-color: rgba(221, 184, 255, 0.75);
+            background: rgba(165, 111, 210, 0.15);
+            box-shadow: 0 0 30px rgba(172, 111, 240, 0.12);
+        }
+
+        .discovery-symbol {
+            font-size: 35px;
+            color: #e2c4ff;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(210, 164, 255, 0.6);
+        }
+
+        .discovery h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            font-size: 24px;
+            color: #f1e3ff;
+        }
+
+        .discovery p {
+            display: none;
+            color: #c1b0d2;
+            font-size: 10px;
+            line-height: 1.9;
+            margin-top: 13px;
+        }
+
+        .discovery.revealed p {
+            display: block;
+            animation: appear 0.7s ease;
+        }
+
+        .discovery.revealed {
+            border-color: rgba(221, 184, 255, 0.65);
+            background: rgba(165, 111, 210, 0.14);
+        }
+
+        .hint {
+            margin-top: 22px;
+            color: #8f7ba1;
+            font-size: 8px;
+            letter-spacing: 2px;
+        }
+
+        .final-message {
+            max-width: 600px;
+            margin: 65px auto 0;
+            padding: 30px;
+            border-top: 1px solid rgba(205, 168, 239, 0.25);
+            border-bottom: 1px solid rgba(205, 168, 239, 0.25);
+        }
+
+        .final-message p {
+            color: #e1c9f3;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 27px;
+            font-style: italic;
+            line-height: 1.7;
+        }
+
+        .footer {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: #81718e;
+            font-size: 8px;
+            letter-spacing: 3px;
+            padding: 25px;
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.2;
+                transform: scale(0.7);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.4);
+            }
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .header {
+                padding: 23px 18px;
+            }
+
+            .content {
+                margin-top: 55px;
+            }
+
+            .intro {
+                font-size: 21px;
+            }
+
+            .discovery-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: auto;
+            }
+
+            .discovery {
+                min-height: 130px;
+            }
+
+            .final-message p {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="world">
+
+        <div class="glow"></div>
+        <div class="stars" id="stars"></div>
+
+        <header class="header">
+            <a href="/src/worlds/museum/gallery.html" class="back-link">
+                ← BACK TO THE MUSEUM
+            </a>
+        </header>
+
+        <section class="content">
+
+            <p class="eyebrow">EXHIBITION NO. 04</p>
+
+            <h1>
+                Beyond
+                <span>Imagination</span>
+            </h1>
+
+            <div class="divider">
+                <span></span>
+                ✦
+                <span></span>
+            </div>
+
+            <p class="intro">
+                Some worlds cannot be explained.
+                Some feelings cannot be described.
+                And some discoveries are waiting
+                quietly behind the unknown.
+            </p>
+
+            <section class="discovery-area">
+
+                <p class="discovery-label">
+                    THREE LITTLE DISCOVERIES
+                </p>
+
+                <div class="discovery-grid">
+
+                    <article class="discovery">
+                        <div class="discovery-symbol">☾</div>
+                        <h2>The Unknown</h2>
+                        <p>
+                            Every unknown thing is an invitation
+                            to discover something new.
+                        </p>
+                    </article>
+
+                    <article class="discovery">
+                        <div class="discovery-symbol">✧</div>
+                        <h2>The Possible</h2>
+                        <p>
+                            The most wonderful things often begin
+                            with a simple thought:
+                            what if?
+                        </p>
+                    </article>
+
+                    <article class="discovery">
+                        <div class="discovery-symbol">∞</div>
+                        <h2>The Infinite</h2>
+                        <p>
+                            There are no limits to the stories
+                            imagination can create.
+                        </p>
+                    </article>
+
+                </div>
+
+                <p class="hint">
+                    CLICK EACH DISCOVERY TO REVEAL ITS SECRET
+                </p>
+
+            </section>
+
+            <div class="final-message">
+                <p>
+                    Perhaps the most beautiful discoveries
+                    are not found in distant galaxies,
+                    but in the little worlds we create
+                    through imagination.
+                </p>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            THE ENDLESS BEAUTY OF WHAT COULD BE ✦
+        </footer>
+
+    </main>
+
+    <script>
+        // Create the background stars
+        const starsContainer = document.getElementById('stars');
+
+        for (let i = 0; i < 120; i++) {
+
+            const star = document.createElement('span');
+
+            star.className = 'star';
+
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 5 + 's';
+
+            starsContainer.appendChild(star);
+        }
+
+        // Reveal each discovery when clicked
+        const discoveries = document.querySelectorAll('.discovery');
+
+        discoveries.forEach((discovery) => {
+
+            discovery.addEventListener('click', () => {
+                discovery.classList.toggle('revealed');
+            });
+
+        });
+    </script>
+
+</body>
+</html>

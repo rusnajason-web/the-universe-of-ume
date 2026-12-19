@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080817">
+
+    <title>The Little Things | The Museum of Ume</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #080817;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .little-world {
+            position: relative;
+            min-height: 100vh;
+            overflow: hidden;
+            background:
+                radial-gradient(
+                    ellipse at 50% 45%,
+                    #28183c 0%,
+                    #100d20 48%,
+                    #050510 100%
+                );
+        }
+
+        .glow {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            top: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: radial-gradient(
+                circle,
+                rgba(177, 115, 235, 0.13),
+                transparent 70%
+            );
+            pointer-events: none;
+        }
+
+        .stars {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            border-radius: 50%;
+            background: #ead9ff;
+            box-shadow: 0 0 12px #c69aff;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        .page-header {
+            position: relative;
+            z-index: 2;
+            padding: 32px 55px;
+        }
+
+        .back-link {
+            color: #c5b1df;
+            text-decoration: none;
+            font-size: 9px;
+            letter-spacing: 2px;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #ffffff;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            width: 90%;
+            max-width: 850px;
+            margin: 100px auto 70px;
+            text-align: center;
+            animation: appear 1.5s ease forwards;
+        }
+
+        .eyebrow {
+            color: #c6a4ed;
+            font-size: 9px;
+            letter-spacing: 5px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(55px, 9vw, 105px);
+            font-weight: 300;
+            line-height: 1;
+            color: #f5edff;
+            text-shadow: 0 0 35px rgba(188, 135, 255, 0.2);
+        }
+
+        h1 span {
+            display: block;
+            margin-top: 10px;
+            font-style: italic;
+            color: #c9a4f2;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 35px auto;
+            color: #d3b1ff;
+        }
+
+        .divider span {
+            width: 55px;
+            height: 1px;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                #a77bd6
+            );
+        }
+
+        .description {
+            max-width: 530px;
+            margin: 0 auto;
+            color: #b9abc9;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 25px;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .description em {
+            color: #e2c7ff;
+        }
+
+        .reveal-button {
+            margin-top: 45px;
+            padding: 16px 28px;
+            background: rgba(157, 102, 210, 0.08);
+            border: 1px solid rgba(195, 158, 240, 0.45);
+            border-radius: 2px;
+            color: #eadcff;
+            font-family: 'Inter', sans-serif;
+            font-size: 9px;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .reveal-button:hover {
+            background: rgba(165, 105, 225, 0.2);
+            border-color: #d5b5ff;
+            box-shadow: 0 0 30px rgba(172, 111, 240, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .hidden-message {
+            max-width: 550px;
+            margin: 35px auto 0;
+            padding: 30px;
+            border: 1px solid rgba(195, 158, 240, 0.2);
+            background: rgba(157, 102, 210, 0.06);
+            opacity: 0;
+            transform: translateY(15px);
+            transition: all 0.8s ease;
+            pointer-events: none;
+        }
+
+        .hidden-message.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .hidden-message p {
+            color: #d8c8eb;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            line-height: 1.7;
+        }
+
+        .footer {
+            position: relative;
+            z-index: 2;
+            padding: 25px;
+            text-align: center;
+            color: #756585;
+            font-size: 8px;
+            letter-spacing: 3px;
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.2;
+                transform: scale(0.7);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.4);
+            }
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .page-header {
+                padding: 23px 18px;
+            }
+
+            .content {
+                margin-top: 90px;
+            }
+
+            .description {
+                font-size: 21px;
+            }
+
+            .hidden-message {
+                padding: 22px;
+            }
+
+            .hidden-message p {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="little-world">
+
+        <div class="glow"></div>
+        <div class="stars" id="stars"></div>
+
+        <header class="page-header">
+            <a href="/src/worlds/museum/gallery.html" class="back-link">
+                ← BACK TO THE MUSEUM
+            </a>
+        </header>
+
+        <section class="content">
+
+            <p class="eyebrow">EXHIBITION NO. 01</p>
+
+            <h1>
+                The Little
+                <span>Things</span>
+            </h1>
+
+            <div class="divider">
+                <span></span>
+                ✦
+                <span></span>
+            </div>
+
+            <p class="description">
+                Sometimes, it isn't the extraordinary things
+                that make someone special.
+
+                It's the little details, the quiet moments,
+                the unexpected smiles, and the things
+                that words can never fully explain.
+
+                <br><br>
+
+                Sometimes, <em>the little things</em>
+                are everything.
+            </p>
+
+            <button class="reveal-button" id="revealButton">
+                DISCOVER A LITTLE SECRET
+            </button>
+
+            <div class="hidden-message" id="hiddenMessage">
+
+                <p>
+                    There are little things about you
+                    that deserve to be noticed.
+
+                    Not because they are loud,
+                    but because they make the world
+                    a little more beautiful.
+                </p>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            A COLLECTION OF LITTLE WONDERS ✦
+        </footer>
+
+    </main>
+
+    <script>
+        // Create the background stars
+        const starsContainer = document.getElementById('stars');
+
+        for (let i = 0; i < 120; i++) {
+
+            const star = document.createElement('span');
+
+            star.className = 'star';
+
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 5 + 's';
+
+            starsContainer.appendChild(star);
+        }
+
+        // Reveal the hidden message
+        const revealButton = document.getElementById('revealButton');
+        const hiddenMessage = document.getElementById('hiddenMessage');
+
+        revealButton.addEventListener('click', () => {
+
+            hiddenMessage.classList.toggle('show');
+
+            if (hiddenMessage.classList.contains('show')) {
+                revealButton.textContent = 'HIDE THE SECRET';
+            } else {
+                revealButton.textContent = 'DISCOVER A LITTLE SECRET';
+            }
+
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080817">
+
+    <title>The Art of Being Her | Museum of Ume</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #080817;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .world {
+            position: relative;
+            min-height: 100vh;
+            overflow: hidden;
+            padding-bottom: 50px;
+            background:
+                radial-gradient(ellipse at 50% 40%, #30203f 0%, #120e21 50%, #050510 100%);
+        }
+
+        .glow {
+            position: absolute;
+            width: 550px;
+            height: 550px;
+            top: 12%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: radial-gradient(circle, rgba(202, 153, 232, 0.13), transparent 70%);
+            pointer-events: none;
+        }
+
+        .stars {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            border-radius: 50%;
+            background: #f1dcff;
+            box-shadow: 0 0 10px #d4aaff;
+            animation: twinkle 3s infinite ease-in-out;
+        }
+
+        .header {
+            position: relative;
+            z-index: 2;
+            padding: 32px 55px;
+        }
+
+        .back-link {
+            color: #c5b1df;
+            text-decoration: none;
+            font-size: 9px;
+            letter-spacing: 2px;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            width: 90%;
+            max-width: 1050px;
+            margin: 65px auto;
+            text-align: center;
+            animation: appear 1.5s ease forwards;
+        }
+
+        .eyebrow {
+            color: #d0a9ee;
+            font-size: 9px;
+            letter-spacing: 5px;
+            margin-bottom: 22px;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(55px, 8vw, 100px);
+            font-weight: 300;
+            line-height: 1;
+            color: #f7edff;
+        }
+
+        h1 span {
+            display: block;
+            color: #d3a9ef;
+            font-style: italic;
+            margin-top: 8px;
+        }
+
+        .intro {
+            max-width: 540px;
+            margin: 28px auto 55px;
+            color: #b9abc9;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            line-height: 1.7;
+        }
+
+        .quality-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .quality {
+            min-height: 225px;
+            padding: 30px 22px;
+            border: 1px solid rgba(206, 169, 239, 0.22);
+            background: linear-gradient(145deg, rgba(177, 121, 216, 0.12), rgba(30, 20, 46, 0.25));
+            transition: all 0.4s ease;
+        }
+
+        .quality:hover {
+            transform: translateY(-7px);
+            border-color: rgba(218, 180, 255, 0.7);
+            box-shadow: 0 10px 35px rgba(170, 110, 220, 0.12);
+        }
+
+        .symbol {
+            font-size: 35px;
+            color: #e2c4ff;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(210, 164, 255, 0.6);
+        }
+
+        .quality h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 27px;
+            font-weight: 400;
+            color: #f1e3ff;
+            margin-bottom: 12px;
+        }
+
+        .quality p {
+            color: #b2a3c2;
+            font-size: 10px;
+            line-height: 1.9;
+        }
+
+        .final-note {
+            max-width: 650px;
+            margin: 65px auto 0;
+            padding: 30px;
+            border-top: 1px solid rgba(205, 168, 239, 0.25);
+            border-bottom: 1px solid rgba(205, 168, 239, 0.25);
+        }
+
+        .final-note p {
+            color: #e1c9f3;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 27px;
+            font-style: italic;
+            line-height: 1.7;
+        }
+
+        .footer {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: #81718e;
+            font-size: 8px;
+            letter-spacing: 3px;
+            padding: 25px;
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.2;
+                transform: scale(0.7);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.4);
+            }
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 750px) {
+            .header {
+                padding: 23px 18px;
+            }
+
+            .content {
+                margin-top: 55px;
+            }
+
+            .quality-grid {
+                grid-template-columns: 1fr;
+                max-width: 430px;
+            }
+
+            .quality {
+                min-height: 190px;
+            }
+
+            .intro {
+                font-size: 21px;
+                margin-bottom: 40px;
+            }
+
+            .final-note p {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="world">
+
+        <div class="glow"></div>
+        <div class="stars" id="stars"></div>
+
+        <header class="header">
+            <a href="/src/worlds/museum/gallery.html" class="back-link">
+                ← BACK TO THE MUSEUM
+            </a>
+        </header>
+
+        <section class="content">
+
+            <p class="eyebrow">EXHIBITION NO. 03</p>
+
+            <h1>
+                The Art of
+                <span>Being Her</span>
+            </h1>
+
+            <p class="intro">
+                There is a certain beauty in being yourself.
+                Not in trying to be someone else,
+                but in simply being who you are.
+            </p>
+
+            <section class="quality-grid">
+
+                <article class="quality">
+                    <div class="symbol">✧</div>
+                    <h2>Her Uniqueness</h2>
+                    <p>
+                        There is no second version of her.
+                        Her individuality is what makes
+                        her world her own.
+                    </p>
+                </article>
+
+                <article class="quality">
+                    <div class="symbol">☾</div>
+                    <h2>Her Inner World</h2>
+                    <p>
+                        Thoughts, dreams and little
+                        possibilities make a universe
+                        of their own.
+                    </p>
+                </article>
+
+                <article class="quality">
+                    <div class="symbol">❀</div>
+                    <h2>Her Grace</h2>
+                    <p>
+                        A quiet kind of elegance that
+                        does not need attention
+                        to be noticed.
+                    </p>
+                </article>
+
+                <article class="quality">
+                    <div class="symbol">☆</div>
+                    <h2>Her Curiosity</h2>
+                    <p>
+                        Every question opens a door.
+                        Every new idea brings
+                        another little adventure.
+                    </p>
+                </article>
+
+                <article class="quality">
+                    <div class="symbol">♡</div>
+                    <h2>Her Kindness</h2>
+                    <p>
+                        Small gestures can leave
+                        the warmest memories
+                        in someone's world.
+                    </p>
+                </article>
+
+                <article class="quality">
+                    <div class="symbol">∞</div>
+                    <h2>Her Possibilities</h2>
+                    <p>
+                        She is not limited to one story.
+                        There are countless chapters
+                        still waiting to unfold.
+                    </p>
+                </article>
+
+            </section>
+
+            <div class="final-note">
+                <p>
+                    The most beautiful thing about art
+                    is that it never needs to be
+                    anything other than itself.
+                </p>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            A TRIBUTE TO INDIVIDUALITY ✦
+        </footer>
+
+    </main>
+
+    <script>
+        const starsContainer = document.getElementById('stars');
+
+        for (let i = 0; i < 120; i++) {
+
+            const star = document.createElement('span');
+
+            star.className = 'star';
+
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 5 + 's';
+
+            starsContainer.appendChild(star);
+        }
+    </script>
+
+</body>
+</html>

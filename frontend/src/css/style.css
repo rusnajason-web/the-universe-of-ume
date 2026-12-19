@@ -1,0 +1,460 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    background: #080817;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+}
+
+.entrance {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 45%, #25204d 0%, #11102b 35%, #080817 75%);
+}
+
+#starfield {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.ambient-glow {
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    background: #9871e8;
+    filter: blur(180px);
+    opacity: 0.12;
+    border-radius: 50%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 750px;
+    padding: 30px 22px;
+    animation: appear 2s ease forwards;
+}
+
+.eyebrow {
+    color: #c4a9f1;
+    letter-spacing: 5px;
+    font-size: 10px;
+    margin-bottom: 30px;
+}
+
+.orb {
+    position: relative;
+    width: 155px;
+    height: 155px;
+    margin: 0 auto 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.orb-core {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffffff, #d7b9ff 20%, #8c65ce 55%, #29204e 85%);
+    box-shadow:
+        0 0 35px #b18bff,
+        0 0 90px #8b65e8,
+        0 0 150px #6544c0;
+    animation: pulse 4s ease-in-out infinite;
+}
+
+.orb-ring {
+    position: absolute;
+    border: 1px solid rgba(208, 179, 255, 0.35);
+    border-radius: 50%;
+}
+
+.ring-one {
+    width: 125px;
+    height: 125px;
+    animation: rotate 12s linear infinite;
+}
+
+.ring-two {
+    width: 155px;
+    height: 155px;
+    border-color: rgba(208, 179, 255, 0.18);
+    animation: rotate 18s linear infinite reverse;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(48px, 8vw, 82px);
+    line-height: 0.95;
+    letter-spacing: -2px;
+}
+
+h1 span {
+    display: block;
+    font-style: italic;
+    color: #d0b4ff;
+    margin-top: 10px;
+}
+
+.description {
+    color: #b4adc9;
+    font-size: 13px;
+    line-height: 2;
+    max-width: 390px;
+    margin: 27px auto 32px;
+    font-weight: 300;
+}
+
+.enter-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    padding: 15px 25px;
+    border: 1px solid rgba(207, 181, 255, 0.6);
+    background: rgba(135, 101, 197, 0.12);
+    color: #ffffff;
+    border-radius: 50px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.4s ease;
+    font-family: 'Inter', sans-serif;
+}
+
+.enter-button:hover:not(:disabled) {
+    background: rgba(164, 125, 230, 0.28);
+    box-shadow: 0 0 35px rgba(173, 130, 255, 0.3);
+    transform: translateY(-3px);
+}
+
+.enter-button:disabled {
+    cursor: default;
+}
+
+.arrow {
+    font-size: 18px;
+}
+
+.surprise-message {
+    margin-top: 18px;
+    color: #9388ac;
+    font-size: 10px;
+    letter-spacing: 1px;
+    transition: 0.5s ease;
+}
+
+.bottom-note {
+    position: absolute;
+    z-index: 2;
+    bottom: 25px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    color: #766c94;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+/* FIRST-TIME GUIDE */
+
+.guide-screen {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    overflow-y: auto;
+    background: rgba(5, 5, 18, 0.42);
+    backdrop-filter: blur(5px);
+    animation: guideAppear 0.9s ease both;
+}
+
+.guide-card {
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    padding: 45px 38px;
+    text-align: center;
+    border: 1px solid rgba(201, 173, 255, 0.2);
+    border-radius: 25px;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(137, 100, 203, 0.22), transparent 65%),
+        rgba(15, 13, 37, 0.94);
+    box-shadow:
+        0 0 60px rgba(126, 91, 205, 0.13),
+        inset 0 0 35px rgba(153, 116, 226, 0.04);
+    animation: cardFloat 6s ease-in-out infinite;
+}
+
+.guide-card .eyebrow {
+    margin-bottom: 25px;
+}
+
+.guide-symbol {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 22px;
+    border: 1px solid rgba(207, 181, 255, 0.35);
+    border-radius: 50%;
+    color: #e1caff;
+    font-size: 38px;
+    text-shadow: 0 0 25px #c49aff;
+    background: radial-gradient(circle, rgba(165, 121, 233, 0.3), rgba(76, 48, 125, 0.05));
+    box-shadow: 0 0 45px rgba(170, 127, 255, 0.17);
+    animation: symbolPulse 4s ease-in-out infinite;
+}
+
+.guide-counter {
+    color: #a994cf;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+}
+
+.guide-card h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: clamp(30px, 5vw, 43px);
+    line-height: 1.1;
+    color: #e3d3ff;
+    margin-bottom: 18px;
+}
+
+.guide-card > p:not(.eyebrow):not(.guide-counter) {
+    max-width: 420px;
+    min-height: 75px;
+    margin: 0 auto;
+    color: #bcb3d1;
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 2;
+}
+
+.guide-progress {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    margin: 28px 0 30px;
+}
+
+.progress-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(198, 171, 245, 0.22);
+    transition: 0.4s ease;
+}
+
+.progress-dot.active {
+    width: 23px;
+    border-radius: 10px;
+    background: #c8a9ff;
+    box-shadow: 0 0 12px rgba(200, 169, 255, 0.6);
+}
+
+.guide-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.guide-secondary {
+    padding: 13px 20px;
+    border: 1px solid rgba(207, 181, 255, 0.25);
+    border-radius: 40px;
+    background: transparent;
+    color: #c5b6df;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.guide-secondary:hover:not(:disabled) {
+    background: rgba(164, 125, 230, 0.15);
+}
+
+.guide-secondary:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.guide-skip {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #827698;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    padding: 12px;
+    transition: 0.3s ease;
+}
+
+.guide-skip:hover {
+    color: #d0b4ff;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+    50% {
+        transform: scale(1.08);
+        filter: brightness(1.25);
+    }
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes guideAppear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes cardFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes symbolPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 35px rgba(170, 127, 255, 0.14);
+    }
+    50% {
+        transform: scale(1.06);
+        box-shadow: 0 0 55px rgba(170, 127, 255, 0.3);
+    }
+}
+
+@media (max-width: 600px) {
+    .orb {
+        transform: scale(0.85);
+        margin-bottom: 15px;
+    }
+
+    .eyebrow {
+        font-size: 8px;
+        letter-spacing: 3px;
+    }
+
+    .description {
+        font-size: 12px;
+    }
+
+    .bottom-note {
+        font-size: 7px;
+        gap: 8px;
+        bottom: 15px;
+    }
+
+    .guide-screen {
+        padding: 15px;
+    }
+
+    .guide-card {
+        padding: 32px 20px;
+        border-radius: 20px;
+    }
+
+    .guide-symbol {
+        width: 75px;
+        height: 75px;
+        font-size: 32px;
+    }
+
+    .guide-card > p:not(.eyebrow):not(.guide-counter) {
+        font-size: 12px;
+        min-height: 85px;
+    }
+
+    .guide-navigation {
+        gap: 9px;
+    }
+
+    .guide-secondary,
+    .guide-navigation .enter-button {
+        padding: 13px 17px;
+        font-size: 10px;
+    }
+}
+
+@media (max-height: 650px) {
+    .guide-card {
+        padding-top: 22px;
+        padding-bottom: 22px;
+    }
+
+    .guide-symbol {
+        width: 65px;
+        height: 65px;
+        margin-bottom: 14px;
+    }
+
+    .guide-card .eyebrow {
+        margin-bottom: 15px;
+    }
+
+    .guide-progress {
+        margin: 18px 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
